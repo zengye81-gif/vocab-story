@@ -464,7 +464,8 @@
       <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3 space-y-2.5">
         <div class="text-xs text-indigo-950 font-medium">跨设备免外网同步（电脑提取后，发微信到手机离线打开）：</div>
         <div class="flex flex-wrap gap-2">
-          <button id="btn-export-sync-code" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">复制同步口令</button>
+          <button id="btn-export-sync-code" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">复制压缩口令</button>
+          <button id="btn-copy-words-only" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-200 hover:bg-emerald-50 text-emerald-700 text-xs font-semibold transition">仅复制单词（超短）</button>
           <button id="btn-export-json" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-indigo-200 hover:bg-indigo-50 text-indigo-700 text-xs font-semibold transition">下载学习包 (.json)</button>
           <button id="btn-toggle-import-sync" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">粘贴同步口令</button>
         </div>
@@ -1446,17 +1447,41 @@ Return ONLY valid JSON array of objects: [{"word": "...", "note": "..."}]`;
       return true;
     }
 
-    function encodeSyncCode(obj) {
-      const json = JSON.stringify(obj);
-      const bytes = new TextEncoder().encode(json);
+    async function encodeSyncCode(obj) {
+      // Omit redundant offline roots to keep sync code short; phone regenerates them automatically
+      const slim = { v: 2, words: obj.words, story: obj.story };
+      const bytes = new TextEncoder().encode(JSON.stringify(slim));
+      if (typeof CompressionStream !== 'undefined') {
+        const cs = new CompressionStream('gzip');
+        const writer = cs.writable.getWriter();
+        writer.write(bytes);
+        writer.close();
+        const buf = await new Response(cs.readable).arrayBuffer();
+        const gz = new Uint8Array(buf);
+        let bin = '';
+        for (const b of gz) bin += String.fromCharCode(b);
+        return 'VS2:' + btoa(bin);
+      }
       let bin = '';
       for (const b of bytes) bin += String.fromCharCode(b);
       return 'VS1:' + btoa(bin);
     }
 
-    function decodeSyncCode(code) {
+    async function decodeSyncCode(code) {
       const trimmed = String(code || '').trim();
-      if (!trimmed.startsWith('VS1:')) throw new Error('口令格式不正确（需以 VS1: 开头）');
+      if (trimmed.startsWith('VS2:')) {
+        if (typeof DecompressionStream === 'undefined') throw new Error('当前浏览器不支持解压，请改用 .json 学习包导入');
+        const bin = atob(trimmed.slice(4));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const ds = new DecompressionStream('gzip');
+        const writer = ds.writable.getWriter();
+        writer.write(bytes);
+        writer.close();
+        const buf = await new Response(ds.readable).arrayBuffer();
+        return JSON.parse(new TextDecoder().decode(buf));
+      }
+      if (!trimmed.startsWith('VS1:')) throw new Error('口令格式不正确（需以 VS1: 或 VS2: 开头）');
       const bin = atob(trimmed.slice(4));
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
@@ -1806,20 +1831,27 @@ Return ONLY valid JSON array of objects: [{"word": "...", "note": "..."}]`;
         el('modal-history').classList.remove('hidden');
       });
 
-      el('btn-export-sync-code').addEventListener('click', async () => {
-        const code = encodeSyncCode(buildStudyPack());
+      async function copyTextSafe(txt, okMsg) {
         try {
-          await navigator.clipboard.writeText(code);
-          showToast('同步口令已复制！发到手机后点「粘贴同步口令」即可离线打开');
+          await navigator.clipboard.writeText(txt);
+          showToast(okMsg);
         } catch {
           const ta = document.createElement('textarea');
-          ta.value = code;
+          ta.value = txt;
           document.body.appendChild(ta);
           ta.select();
           document.execCommand('copy');
           document.body.removeChild(ta);
-          showToast('同步口令已复制！');
+          showToast(okMsg);
         }
+      }
+      el('btn-export-sync-code').addEventListener('click', async () => {
+        const code = await encodeSyncCode(buildStudyPack());
+        await copyTextSafe(code, `压缩口令已复制（共 ${code.length} 字），可直接微信发送！`);
+      });
+      el('btn-copy-words-only').addEventListener('click', async () => {
+        if (!state.words.length) { showToast('当前没有单词'); return; }
+        await copyTextSafe(state.words.join(', '), `已复制 ${state.words.length} 个纯单词，发到手机直接粘贴即可！`);
       });
       el('btn-export-json').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(buildStudyPack(), null, 2)], { type: 'application/json' });
@@ -1834,9 +1866,9 @@ Return ONLY valid JSON array of objects: [{"word": "...", "note": "..."}]`;
       el('btn-toggle-import-sync').addEventListener('click', () => {
         el('import-sync-box').classList.toggle('hidden');
       });
-      el('btn-apply-sync-code').addEventListener('click', () => {
+      el('btn-apply-sync-code').addEventListener('click', async () => {
         try {
-          const pack = decodeSyncCode(el('import-sync-textarea').value);
+          const pack = await decodeSyncCode(el('import-sync-textarea').value);
           if (!applyStudyPack(pack)) throw new Error('口令内容为空');
           el('import-sync-textarea').value = '';
           el('import-sync-box').classList.add('hidden');
