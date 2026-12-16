@@ -954,8 +954,17 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
     async function maimemoFetch(endpoint, method = 'GET', body = null) {
       const token = (state.maimemoToken || '').trim();
       if (!token) throw new Error('请先填入并保存墨墨开放 API Token');
+      let proxyBase = (state.maimemoProxy || '').trim().replace(/\/+$/, '');
+      if (proxyBase && !/^https?:\/\//i.test(proxyBase)) {
+        proxyBase = 'https://' + proxyBase;
+      }
+      const baseUrl = proxyBase ? `${proxyBase}/open/api/v1` : 'https://open.maimemo.com/open/api/v1';
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
       const opts = {
         method,
+        signal: controller.signal,
         headers: {
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json',
@@ -963,14 +972,22 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
         }
       };
       if (body !== null) opts.body = JSON.stringify(body);
-      const proxyBase = (state.maimemoProxy || '').trim().replace(/\/+$/, '');
-      const baseUrl = proxyBase ? `${proxyBase}/open/api/v1` : 'https://open.maimemo.com/open/api/v1';
-      const res = await fetch(`${baseUrl}${endpoint}`, opts);
-      if (res.status === 401 || res.status === 403) {
-        throw new Error('Token 无效或已过期，请在墨墨 App 重新复制');
+
+      try {
+        const res = await fetch(`${baseUrl}${endpoint}`, opts);
+        if (res.status === 401 || res.status === 403) {
+          throw new Error('Token 无效或已过期，请在墨墨 App 重新复制');
+        }
+        if (!res.ok) throw new Error(`墨墨接口返回错误 (${res.status})`);
+        return await res.json();
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          throw new Error('连接超时（8秒）：当前网络可能无法直连 *.workers.dev，请检查网络/VPN 或中转网址是否正确');
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
       }
-      if (!res.ok) throw new Error(`墨墨接口返回错误 (${res.status})`);
-      return await res.json();
     }
 
     async function fetchMaiMemoTodayWords() {
@@ -1004,7 +1021,7 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
           const ids = items.map(it => it.voc_id || it.id).filter(Boolean).slice(0, 30);
           if (ids.length) {
             const vData = await maimemoFetch('/vocabulary/query', 'POST', { ids });
-            const vList = Array.isArray(vData?.data) ? vData.data : (Array.isArray(vData) ? vData : []);
+            const vList = Array.isArray(vData?.data?.vocs) ? vData.data.vocs : Array.isArray(vData?.vocs) ? vData.vocs : Array.isArray(vData?.data?.vocabularies) ? vData.data.vocabularies : Array.isArray(vData?.data) ? vData.data : (Array.isArray(vData) ? vData : []);
             spellings = vList.map(v => v.spelling || v.word).filter(Boolean);
           }
         }
