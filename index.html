@@ -186,10 +186,12 @@
               <option value="all">今日全部词</option>
               <option value="new">今日新学词</option>
               <option value="forget">今日遗忘词</option>
+              <option value="history">历史已学词</option>
+              <option value="sticking">顽固难记词</option>
             </select>
             <button id="btn-maimemo-today" type="button" class="col-span-3 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
               <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-              <span>拉取今日学习单词</span>
+              <span>拉取墨墨单词</span>
             </button>
           </div>
 
@@ -978,11 +980,20 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
       statusEl.textContent = '正在连接墨墨开放 API 拉取今日单词...';
 
       const scope = el('maimemo-scope').value;
-      const payload = scope === 'new' ? { is_new: true } : scope === 'forget' ? { is_finished: true } : {};
+      const isHistoryQuery = scope === 'history' || scope === 'sticking';
+      const endpoint = isHistoryQuery ? '/study/query_study_records' : '/study/get_today_items';
+      const payload = isHistoryQuery
+        ? (scope === 'sticking' ? { tags: 'STICKING', limit: 30 } : { limit: 20 })
+        : (scope === 'new' ? { is_new: true } : scope === 'forget' ? { is_finished: true } : {});
 
       try {
-        const data = await maimemoFetch('/study/get_today_items', 'POST', payload);
-        let items = Array.isArray(data?.data) ? data.data : (Array.isArray(data?.items) ? data.items : (Array.isArray(data) ? data : []));
+        const data = await maimemoFetch(endpoint, 'POST', payload);
+        let items = Array.isArray(data?.data) ? data.data
+          : Array.isArray(data?.items) ? data.items
+          : Array.isArray(data?.records) ? data.records
+          : Array.isArray(data?.data?.records) ? data.data.records
+          : Array.isArray(data?.data?.items) ? data.data.items
+          : (Array.isArray(data) ? data : []);
         if (scope === 'forget') {
           items = items.filter(it => it.first_response === 'FORGET' || it.forget_count > 0);
         }
