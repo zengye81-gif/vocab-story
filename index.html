@@ -124,9 +124,9 @@
 
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-xs text-slate-500 mr-1">快速试听词单：</span>
-            <button type="button" data-preset="daily" class="preset-btn text-xs px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-medium transition">☕ 日常生活</button>
-            <button type="button" data-preset="work" class="preset-btn text-xs px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-medium transition">💼 职场沟通</button>
-            <button type="button" data-preset="tech" class="preset-btn text-xs px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-100 font-medium transition">🚀 科技前沿</button>
+            <button type="button" data-preset="business" class="preset-btn text-xs px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-medium transition">💼 中级商务</button>
+            <button type="button" data-preset="kaoyan" class="preset-btn text-xs px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-medium transition">🎓 考研外刊</button>
+            <button type="button" data-preset="current" class="preset-btn text-xs px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-100 font-medium transition">🌐 时事财经</button>
           </div>
         </div>
 
@@ -234,21 +234,21 @@
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="select-genre" class="block text-xs font-medium text-slate-600 mb-1">文章体裁</label>
+            <label for="select-genre" class="block text-xs font-medium text-slate-600 mb-1">文章体裁（贴近时事）</label>
             <select id="select-genre" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="story">生活故事 (Short Story)</option>
-              <option value="dialogue">美式双人对话 (Dialogue)</option>
-              <option value="podcast">播客独白 (Podcast Monologue)</option>
-              <option value="news">职场/科技简报 (Briefing)</option>
+              <option value="current_business">时事商业评论 (外刊风)</option>
+              <option value="kaoyan_reading">考研英语外刊精读</option>
+              <option value="business_dialogue">美式商务会议对话</option>
+              <option value="podcast">财经科技播客评论</option>
             </select>
           </div>
           <div>
             <label for="select-level" class="block text-xs font-medium text-slate-600 mb-1">英语难度</label>
             <select id="select-level" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="B1">B1 · 清晰日常（推荐）</option>
-              <option value="A2">A2 · 基础入门</option>
-              <option value="B2">B2 · 流利进阶</option>
-              <option value="C1">C1 · 地道高阶</option>
+              <option value="B2">B2 · 中级商务 / 考研核心</option>
+              <option value="B1">B1 · 商务基础进阶</option>
+              <option value="C1">C1 · 外刊深度高阶</option>
+              <option value="A2">A2 · 入门过渡</option>
             </select>
           </div>
         </div>
@@ -505,15 +505,15 @@
     };
 
     const PRESETS = {
-      daily: ['resilient', 'procrastinate', 'momentum', 'cherish', 'spontaneous'],
-      work: ['leverage', 'streamline', 'consensus', 'prioritize', 'breakthrough'],
-      tech: ['algorithm', 'ubiquitous', 'iterate', 'scalable', 'paradigm']
+      business: ['leverage', 'streamline', 'consensus', 'resilient', 'incentive'],
+      kaoyan: ['paradox', 'scrutinize', 'ubiquitous', 'sustainable', 'inevitable'],
+      current: ['tariff', 'automation', 'momentum', 'scalable', 'paradigm']
     };
 
     const state = {
-      words: [...PRESETS.daily],
-      genre: 'story',
-      level: 'B1',
+      words: [...PRESETS.business],
+      genre: 'current_business',
+      level: 'B2',
       aiProvider: storage.get('vs_ai_provider', 'zhipu'),
       apiKey: storage.get('vs_gemini_key', ''),
       maimemoToken: storage.get('vs_maimemo_token', ''),
@@ -593,63 +593,65 @@
       const joined = list.join(', ');
 
       const templates = {
-        story: {
-          title: `A Morning That Changed Everything`,
+        current_business: {
+          title: `Global Firms Rethink Strategy Amid AI Disruption`,
           sentences: [
-            `Maya sat by the window with her coffee, determined to stay ${w(0)} despite a busy week ahead.`,
-            `Instead of letting herself ${w(1)}, she wrote down three small goals in her notebook.`,
-            `Once she finished the first task, she immediately felt a wave of ${w(2)} carry her forward.`,
-            `By noon, she realized how important it is to ${w(3)} these quiet, focused mornings.`,
-            `Even a ${w(4)} decision to start early can turn an ordinary Tuesday into something memorable.`,
+            `As generative AI reshapes global industries, mid-sized enterprises are learning to ${w(0)} automation without losing their human edge.`,
+            `Executives note that efforts to ${w(1)} cross-border supply chains have become central to quarterly earnings calls.`,
+            `Nevertheless, reaching a boardroom ${w(2)} on capital allocation remains challenging when market forecasts shift weekly.`,
+            `Economists emphasize that only ${w(3)} business models will thrive as energy costs and trade policies fluctuate.`,
+            `To retain top talent, many firms are redesigning every financial ${w(4)} around long-term productivity rather than short-term hype.`,
             ...(list.length > 5 ? list.slice(5).map((extra) =>
-              `Later that afternoon, she reflected on "${extra}" and noticed how naturally it fit into her day.`
+              `Market observers also point to "${extra}" as a defining factor in this year's corporate restructuring.`
             ) : [])
           ],
-          cn: `玛雅端着咖啡坐在窗边，决心在忙碌的一周里保持坚韧。她没有让自己拖延，而是在笔记本上写下了三个小目标。完成第一项任务后，她立刻感受到一股推动力带着自己向前。到了中午，她意识到珍惜这样安静专注的清晨有多重要。哪怕是一个随性的早起决定，也能把平凡的周二变得令人难忘。（当前融合复习单词：${joined}）`
+          cn: `随着生成式人工智能重塑全球产业，中型企业正学着在不丧失人文优势的前提下利用自动化。高管们指出，精简跨境供应链的举措已成为季度财报电话会议的核心议题。然而，在市场预测每周都在变化的情况下，董事会要在资本配置上达成共识依然充满挑战。经济学家强调，随着能源成本和贸易政策波动，只有具备韧性的商业模式才能蓬勃发展。为了留住顶尖人才，许多公司正围绕长期生产力而非短期炒作来重新设计各项激励机制。（融合词：${joined}）`
         },
-        dialogue: {
-          title: `Coffee Break Catch-Up`,
+        kaoyan_reading: {
+          title: `The Hidden Cost of Algorithmic Efficiency`,
           sentences: [
-            `Alex: You seem really ${w(0)} today, Jordan. Did you finally finish the project?`,
-            `Jordan: Almost! I used to ${w(1)} on Mondays, but this time I built steady ${w(2)} right from the start.`,
-            `Alex: That's awesome. Honestly, we should ${w(3)} moments when work actually feels effortless.`,
-            `Jordan: Totally. Want to take a ${w(4)} walk around the block before our next call?`,
+            `Modern digital platforms present a striking ${w(0)}: the more personalized our information feeds become, the narrower our public debate grows.`,
+            `Sociologists have begun to ${w(1)} how automated recommendations quietly reshape consumer judgment and civic trust.`,
+            `While smart algorithms are now ${w(2)} in education and healthcare, critics warn against mistaking speed for genuine insight.`,
+            `Consequently, building a ${w(3)} knowledge ecosystem requires both technological literacy and independent critical thinking.`,
+            `Whether regulators can balance innovation with accountability remains an ${w(4)} question for the coming decade.`,
             ...(list.length > 5 ? list.slice(5).map((extra) =>
-              `Alex: Sure! On the way, you can tell me more about how "${extra}" fits into the plan.`
+              `Furthermore, scholars argue that "${extra}" warrants closer examination in contemporary media studies.`
             ) : [])
           ],
-          cn: `亚历克斯：“乔丹，你今天看起来很有韧性啊，项目终于做完了吗？” 乔丹：“快了！我以前周一总爱拖延，但这次从一开始就攒足了劲头。” 亚历克斯：“太棒了，说真的，工作顺手的时候真该好好珍惜。” 乔丹：“完全同意，下个会议前要不要来一次说走就走的散步？”（融合复习单词：${joined}）`
+          cn: `当代数字平台呈现出一种引人深思的悖论：信息流越是个性化，公共讨论反而越趋狭窄。社会学家已开始审视自动推荐如何悄然重塑消费者判断与公众信任。尽管智能算法如今在教育和医疗领域无处不在，批评者仍警告不要将速度误认为真正的洞察力。因此，构建可持续的知识生态既需要技术素养，也需要独立的批判性思维。监管机构能否在创新与问责之间取得平衡，仍是未来十年不可避免的问题。（融合词：${joined}）`
+        },
+        business_dialogue: {
+          title: `Q4 Strategy Sync: Navigating Market Shifts`,
+          sentences: [
+            `Sarah: Thanks for joining early. Given this quarter's AI rollout, how can we ${w(0)} our existing client data more effectively?`,
+            `David: First, we need to ${w(1)} our onboarding workflow so regional teams aren't duplicating manual reports.`,
+            `Sarah: Good point. Do we have ${w(2)} from the product and legal leads on the new compliance timeline?`,
+            `David: Mostly yes, though we must keep our pricing tier ${w(3)} in case raw cloud costs spike next month.`,
+            `Sarah: Agreed. Let's also review the partner ${w(4)} structure before Friday's executive briefing.`,
+            ...(list.length > 5 ? list.slice(5).map((extra) =>
+              `David: Right—and I'll add a brief slide addressing "${extra}" for the Q&A session.`
+            ) : [])
+          ],
+          cn: `萨拉：“感谢大家提前参会。结合本季度的 AI 落地计划，我们怎样才能更高效地利用现有客户数据？” 大卫：“首先我们需要精简客户接入流程，避免区域团队重复做手工报表。” 萨拉：“说得对。产品和法务负责人对新的合规时间表达成共识了吗？” 大卫：“基本一致，不过我们必须让定价层级保持弹性，以防下个月云算力成本飙升。” 萨拉：“同意。周五高管简报前，我们再一起复核一下合作伙伴激励方案。”（融合词：${joined}）`
         },
         podcast: {
-          title: `Daily Mindset: Small Steps, Big Shifts`,
+          title: `Tech & Macro Weekly: What Matters Now`,
           sentences: [
-            `Welcome back to Daily English Bites, where we turn everyday words into real listening practice.`,
-            `Today, let's talk about staying ${w(0)} when your schedule feels overwhelming.`,
-            `Many of us ${w(1)} simply because the first step looks too big.`,
-            `When you lower the bar, you build ${w(2)} without burning out.`,
-            `Take a second to ${w(3)} your progress, and leave room for ${w(4)} curiosity along the way.`,
+            `Welcome back to Global Desk, where we unpack the biggest business and policy stories of the week.`,
+            `First up, major manufacturers are rushing to ${w(0)} green-tech subsidies across North America and Asia.`,
+            `Industry leaders say the push to ${w(1)} logistics is no longer optional as global shipping faces fresh bottlenecks.`,
+            `Still, investors remain divided, searching for ${w(2)} on whether central banks will hold interest rates steady.`,
+            `In times like these, ${w(3)} supply networks and clear strategic ${w(4)} separate market winners from the rest.`,
             ...(list.length > 5 ? list.slice(5).map((extra) =>
-              `Keep the word "${extra}" in mind as you practice speaking aloud today.`
+              `Keep an eye on "${extra}"—it's a term you'll hear repeatedly in financial headlines this month.`
             ) : [])
           ],
-          cn: `欢迎回到每日英语播客，在这里我们把日常词汇变成真实的听力练习。今天我们来聊聊日程排满时如何保持韧性。很多人拖延只是因为第一步看起来太难。当你降低门槛，就能在不精疲力竭的情况下建立动力。花点时间珍惜自己的进步，并在路上保留一点随性的好奇心。（融合复习单词：${joined}）`
-        },
-        news: {
-          title: `Weekly Innovation & Work Briefing`,
-          sentences: [
-            `Teams across the industry are adopting more ${w(0)} workflows to adapt to rapid change.`,
-            `Rather than letting teams ${w(1)} on complex decisions, leaders are encouraging faster feedback loops.`,
-            `This approach creates lasting ${w(2)} across product and engineering groups.`,
-            `Analysts also advise companies to ${w(3)} their core user trust while testing ${w(4)} ideas.`,
-            ...(list.length > 5 ? list.slice(5).map((extra) =>
-              `In addition, "${extra}" has emerged as a key concept in this quarter's strategy review.`
-            ) : [])
-          ],
-          cn: `各行各业的团队正在采用更具韧性的工作流程以适应快速变化。领导者不再让团队在复杂决策上拖延，而是鼓励更快的反馈循环。这种方法在产品与研发团队间创造了持久的推进力。分析人士也建议公司在测试创新想法的同时，珍惜并维护核心用户信任。（融合复习单词：${joined}）`
+          cn: `欢迎回到《全球观察站》，我们在这里拆解本周最重磅的商业与政策新闻。首先，大型制造商正加紧在北美和亚洲利用绿色科技补贴。行业领袖表示，随着全球航运面临新的瓶颈，精简物流流程已不再是可选项。不过投资者依然存在分歧，正试图就央行是否维持利率不变寻找共识。在这样的时期，富有韧性的供应网络和清晰的战略激励，正将市场赢家与平庸者区分开来。（融合词：${joined}）`
         }
       };
 
-      const chosen = templates[genre] || templates.story;
+      const chosen = templates[genre] || templates.current_business;
       return {
         id: Date.now(),
         title: chosen.title,
@@ -708,19 +710,19 @@
     }
 
     async function generateAIStory(words, genre, level, apiKey, provider) {
-      const genreNames = {
-        story: 'engaging short story',
-        dialogue: 'natural American English two-person dialogue',
-        podcast: 'friendly American English podcast monologue',
-        news: 'concise modern tech/workplace briefing'
+      const genrePrompts = {
+        current_business: 'a current-affairs business commentary (The Economist / Financial Times style) grounded in recent real-world trends such as AI adoption, global supply chains, digital economy, or corporate strategy, tailored for Intermediate Business English (BEC B1-B2)',
+        kaoyan_reading: 'an analytical current-affairs opinion passage in the style of Chinese Postgraduate Entrance Exam English (考研英语一/二外刊精读), focusing on technology ethics, social trends, education, or economic shifts with clear logical transitions',
+        business_dialogue: 'a realistic American English workplace meeting dialogue between colleagues discussing a current business project, market shift, or client strategy at Intermediate Business English level',
+        podcast: 'an engaging American English current-affairs tech & business podcast monologue unpacking a timely industry trend'
       };
-      const prompt = `Write a natural, coherent ${genreNames[genre] || 'short story'} in American English at CEFR ${level} level (5 to 7 sentences).
-You MUST naturally include ALL of these target vocabulary words: ${words.join(', ')}.
+      const prompt = `Write ${genrePrompts[genre] || genrePrompts.current_business} in natural American English at CEFR ${level} level (5 to 7 sentences).
+You MUST naturally weave in ALL of these target vocabulary words: ${words.join(', ')}.
 Return ONLY valid JSON with this exact schema (no markdown fences):
 {
-  "title": "Short English Title",
+  "title": "Concise Journalistic English Title",
   "sentences": ["Sentence 1.", "Sentence 2."],
-  "cn": "Natural Chinese translation of the full passage."
+  "cn": "Accurate, fluent Chinese translation followed by 1 brief sentence highlighting key Business/考研 expressions used."
 }`;
 
       const text = await callAIText(prompt, apiKey, provider);
@@ -754,7 +756,7 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
       const story = state.currentStory;
       if (!story) return;
 
-      const genreLabels = { story: '生活故事', dialogue: '美式对话', podcast: '播客独白', news: '职场简报' };
+      const genreLabels = { current_business: '时事商业评论', kaoyan_reading: '考研外刊精读', business_dialogue: '商务会议对话', podcast: '财经科技播客' };
       el('story-badge').textContent = `${genreLabels[story.genre] || '短文'} · ${story.level} ${story.source === 'gemini' ? '· AI 生成' : ''}`;
       el('story-title').textContent = story.title;
       el('story-cn-text').textContent = story.cn;
@@ -1519,7 +1521,7 @@ Return ONLY valid JSON array of objects: [{"word": "...", "note": "..."}]`;
 
       document.querySelectorAll('.preset-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const list = PRESETS[btn.dataset.preset] || PRESETS.daily;
+          const list = PRESETS[btn.dataset.preset] || PRESETS.business;
           state.words = [...list];
           el('vocab-textarea').value = list.join(', ');
           renderWordChips();
