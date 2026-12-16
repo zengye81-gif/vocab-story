@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VocabStory Studio · 单词故事与美式听力工坊</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="VocabStory" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzRmNDZlNSIvPjxwYXRoIGQ9Ik0xMzYgMjgwdi0yNGMwLTY2LjMgNTMuNy0xMjAgMTIwLTEyMHMxMjAgNTMuNyAxMjAgMTIwdjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMzYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxyZWN0IHg9IjEwOCIgeT0iMjUyIiB3aWR0aD0iNjAiIGhlaWdodD0iMTA4IiByeD0iMjgiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSIzNDQiIHk9IjI1MiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjEwOCIgcng9IjI4IiBmaWxsPSIjZmZmZmZmIi8+PHBhdGggZD0iTTIxNiAzNDBoODBNMjU2IDMwMHY4MCIgc3Ryb2tlPSIjZmRlMDQ3IiBzdHJva2Utd2lkdGg9IjI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzRmNDZlNSIvPjxwYXRoIGQ9Ik0xMzYgMjgwdi0yNGMwLTY2LjMgNTMuNy0xMjAgMTIwLTEyMHMxMjAgNTMuNyAxMjAgMTIwdjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMzYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxyZWN0IHg9IjEwOCIgeT0iMjUyIiB3aWR0aD0iNjAiIGhlaWdodD0iMTA4IiByeD0iMjgiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSIzNDQiIHk9IjI1MiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjEwOCIgcng9IjI4IiBmaWxsPSIjZmZmZmZmIi8+PHBhdGggZD0iTTIxNiAzNDBoODBNMjU2IDMwMHY4MCIgc3Ryb2tlPSIjZmRlMDQ3IiBzdHJva2Utd2lkdGg9IjI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" />
+  <link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIlZvY2FiU3RvcnkgU3R1ZGlvIiwgInNob3J0X25hbWUiOiAiVm9jYWJTdG9yeSIsICJzdGFydF91cmwiOiAiLiIsICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLCAiYmFja2dyb3VuZF9jb2xvciI6ICIjZjhmYWZjIiwgInRoZW1lX2NvbG9yIjogIiM0ZjQ2ZTUiLCAiaWNvbnMiOiBbeyJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhacFpYZENiM2c5SWpBZ01DQTFNVElnTlRFeUlqNDhjbVZqZENCM2FXUjBhRDBpTlRFeUlpQm9aV2xuYUhROUlqVXhNaUlnY25nOUlqRXhNaUlnWm1sc2JEMGlJelJtTkRabE5TSXZQanh3WVhSb0lHUTlJazB4TXpZZ01qZ3dkaTB5TkdNd0xUWTJMak1nTlRNdU55MHhNakFnTVRJd0xURXlNSE14TWpBZ05UTXVOeUF4TWpBZ01USXdkakkwSWlCbWFXeHNQU0p1YjI1bElpQnpkSEp2YTJVOUlpTm1abVptWm1ZaUlITjBjbTlyWlMxM2FXUjBhRDBpTXpZaUlITjBjbTlyWlMxc2FXNWxZMkZ3UFNKeWIzVnVaQ0l2UGp4eVpXTjBJSGc5SWpFd09DSWdlVDBpTWpVeUlpQjNhV1IwYUQwaU5qQWlJR2hsYVdkb2REMGlNVEE0SWlCeWVEMGlNamdpSUdacGJHdzlJaU5tWm1abVptWWlMejQ4Y21WamRDQjRQU0l6TkRRaUlIazlJakkxTWlJZ2QybGtkR2c5SWpZd0lpQm9aV2xuYUhROUlqRXdPQ0lnY25nOUlqSTRJaUJtYVd4c1BTSWpabVptWm1abUlpOCtQSEJoZEdnZ1pEMGlUVEl4TmlBek5EQm9PREJOTWpVMklETXdNSFk0TUNJZ2MzUnliMnRsUFNJalptUmxNRFEzSWlCemRISnZhMlV0ZDJsa2RHZzlJakk0SWlCemRISnZhMlV0YkdsdVpXTmhjRDBpY205MWJtUWlMejQ4TDNOMlp6ND0iLCAic2l6ZXMiOiAiNTEyeDUxMiIsICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiLCAicHVycG9zZSI6ICJhbnkgbWFza2FibGUifV19" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-serif-reading {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    .vocab-highlight {
+      background: linear-gradient(120deg, #fef08a 0%, #fde047 100%);
+      color: #854d0e;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      display: inline-block;
+    }
+    .vocab-highlight:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(234, 179, 8, 0.35);
+    }
+    .sentence-active {
+      background-color: #e0f2fe;
+      border-radius: 6px;
+      padding: 2px 4px;
+      box-shadow: 0 0 0 2px #bae6fd;
+    }
+    .blind-blur {
+      filter: blur(7px);
+      user-select: none;
+      transition: filter 0.25s ease;
+    }
+    .blind-blur:hover {
+      filter: blur(3px);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="headphones" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">VocabStory Studio</h1>
+          <p class="text-xs text-slate-500 truncate">今日生词 → 情境短文 → 美式口语精听</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-history" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+          <i data-lucide="history" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">学习记录</span>
+          <span id="history-badge" class="bg-indigo-100 text-indigo-700 text-xs px-1.5 py-0.5 rounded-full font-semibold">0</span>
+        </button>
+        <button id="btn-settings" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+          <i data-lucide="sparkles" class="w-4 h-4 text-indigo-600"></i>
+          <span>AI 引擎设置</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Left Column: Word Input & Capture -->
+    <section class="lg:col-span-5 flex flex-col gap-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-semibold text-slate-900 flex items-center gap-2">
+            <i data-lucide="book-open-check" class="w-4 h-4 text-indigo-600"></i>
+            1. 导入今日学习单词 / 内容
+          </h2>
+          <span id="word-count-pill" class="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0 个单词</span>
+        </div>
+
+        <!-- Input Mode Tabs -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 bg-slate-100 rounded-xl mb-4 text-xs font-medium">
+          <button type="button" data-input-tab="text" class="input-tab-btn py-2 px-1.5 rounded-lg bg-white text-indigo-600 shadow-sm transition flex items-center justify-center gap-1">
+            <i data-lucide="type" class="w-3.5 h-3.5"></i> 粘贴/输入
+          </button>
+          <button type="button" data-input-tab="maimemo" class="input-tab-btn py-2 px-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1">
+            <i data-lucide="link" class="w-3.5 h-3.5"></i> 墨墨直连
+          </button>
+          <button type="button" data-input-tab="photo" class="input-tab-btn py-2 px-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1">
+            <i data-lucide="camera" class="w-3.5 h-3.5"></i> 拍照/截图
+          </button>
+          <button type="button" data-input-tab="file" class="input-tab-btn py-2 px-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1">
+            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> 词本导入
+          </button>
+        </div>
+
+        <!-- Tab 1: Text Input -->
+        <div id="panel-input-text" class="space-y-3">
+          <textarea id="vocab-textarea" rows="4" class="w-full rounded-xl border border-slate-200 bg-slate-50/60 p-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" placeholder="输入或粘贴今天学的单词（支持逗号、空格或换行分隔），例如：&#10;resilient, procrastinate, momentum, breakthrough, articulate"></textarea>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs text-slate-500 mr-1">快速试听词单：</span>
+            <button type="button" data-preset="daily" class="preset-btn text-xs px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-medium transition">☕ 日常生活</button>
+            <button type="button" data-preset="work" class="preset-btn text-xs px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-medium transition">💼 职场沟通</button>
+            <button type="button" data-preset="tech" class="preset-btn text-xs px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-100 font-medium transition">🚀 科技前沿</button>
+          </div>
+        </div>
+
+        <!-- Tab 2: Photo / Screenshot Upload -->
+        <div id="panel-input-photo" class="hidden space-y-3">
+          <label for="photo-upload" class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 rounded-xl p-5 cursor-pointer hover:border-indigo-400 hover:bg-indigo-50/30 transition text-center">
+            <i data-lucide="image-plus" class="w-8 h-8 text-indigo-500 mb-2"></i>
+            <span class="text-sm font-medium text-slate-700">点击拍照或上传单词 App 截图 / 书页照片</span>
+            <span class="text-xs text-slate-400 mt-1">支持 JPG / PNG / WebP · 配合 Gemini API Key 可自动识图提取单词</span>
+            <input id="photo-upload" type="file" accept="image/*" capture="environment" class="hidden" />
+          </label>
+          <div id="photo-preview-box" class="hidden space-y-2">
+            <div class="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 max-h-48 flex items-center justify-center">
+              <img id="photo-preview-img" src="" alt="上传的单词图片预览" class="max-h-48 w-auto object-contain" />
+              <button id="btn-clear-photo" type="button" class="absolute top-2 right-2 bg-slate-900/70 text-white rounded-full p-1 hover:bg-slate-900">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <button id="btn-ocr-extract" type="button" class="w-full py-2 px-3 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="scan-text" class="w-4 h-4"></i>
+              <span id="ocr-btn-label">智能提取图片中的单词</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab 3: CSV / TXT File Import -->
+        <div id="panel-input-file" class="hidden space-y-3">
+          <label for="vocab-file-upload" class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 rounded-xl p-5 cursor-pointer hover:border-indigo-400 hover:bg-indigo-50/30 transition text-center">
+            <i data-lucide="upload-cloud" class="w-8 h-8 text-indigo-500 mb-2"></i>
+            <span class="text-sm font-medium text-slate-700">导入背单词 App 导出的词本 (.txt / .csv)</span>
+            <span class="text-xs text-slate-400 mt-1">兼容墨墨、欧路词典、扇贝、Anki 等导出的文本或表格</span>
+            <input id="vocab-file-upload" type="file" accept=".txt,.csv" class="hidden" />
+          </label>
+          <p class="text-xs text-slate-500 leading-relaxed bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+            <strong>小提示：</strong>如果使用墨墨背单词，可以直接切换到「墨墨直连」标签页，用官方开放 API 免费同步今日生词，无需付费导出。
+          </p>
+        </div>
+
+        <!-- Tab 4: MaiMemo Open API Direct Sync -->
+        <div id="panel-input-maimemo" class="hidden space-y-3">
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-900 leading-relaxed">
+            <strong>免费直连墨墨官方开放 API：</strong>打开墨墨 App → <strong>我的 → 更多设置 → 实验功能 → 开放 API</strong>，复制你的专属 Token（需开启自动同步）。
+          </div>
+
+          <div class="flex gap-2">
+            <input id="maimemo-token-input" type="password" class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="粘贴墨墨开放 API Token..." />
+            <button id="btn-save-maimemo-token" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold shrink-0 transition">保存</button>
+          </div>
+
+          <div class="grid grid-cols-5 gap-2">
+            <select id="maimemo-scope" class="col-span-2 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">今日全部词</option>
+              <option value="new">今日新学词</option>
+              <option value="forget">今日遗忘词</option>
+            </select>
+            <button id="btn-maimemo-today" type="button" class="col-span-3 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>拉取今日学习单词</span>
+            </button>
+          </div>
+
+          <div class="pt-1 border-t border-slate-100 space-y-2">
+            <button id="btn-maimemo-notepads" type="button" class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+              <span>或读取我的墨墨云词本</span>
+            </button>
+            <div id="maimemo-notepad-box" class="hidden flex gap-2">
+              <select id="maimemo-notepad-select" class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs text-slate-800"></select>
+              <button id="btn-maimemo-load-notepad" type="button" class="px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold shrink-0">导入</button>
+            </div>
+          </div>
+
+          <p id="maimemo-sync-status" class="text-xs text-slate-500 hidden"></p>
+        </div>
+
+        <!-- Parsed Word Chips -->
+        <div class="mt-4 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-slate-500">已识别待复习单词（点击可单独听发音）</span>
+            <button id="btn-clear-words" type="button" class="text-xs text-slate-400 hover:text-rose-500 transition">清空</button>
+          </div>
+          <div id="word-chips" class="flex flex-wrap gap-1.5 min-h-[28px]">
+            <!-- Chips injected by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Story Options & Generate Button -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <h2 class="text-sm font-semibold text-slate-900 flex items-center gap-2">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-indigo-600"></i>
+          2. 定制短文与难度
+        </h2>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="select-genre" class="block text-xs font-medium text-slate-600 mb-1">文章体裁</label>
+            <select id="select-genre" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="story">生活故事 (Short Story)</option>
+              <option value="dialogue">美式双人对话 (Dialogue)</option>
+              <option value="podcast">播客独白 (Podcast Monologue)</option>
+              <option value="news">职场/科技简报 (Briefing)</option>
+            </select>
+          </div>
+          <div>
+            <label for="select-level" class="block text-xs font-medium text-slate-600 mb-1">英语难度</label>
+            <select id="select-level" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="B1">B1 · 清晰日常（推荐）</option>
+              <option value="A2">A2 · 基础入门</option>
+              <option value="B2">B2 · 流利进阶</option>
+              <option value="C1">C1 · 地道高阶</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="btn-generate" type="button" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition">
+          <i data-lucide="wand-2" class="w-4 h-4"></i>
+          <span>生成专属文章并准备美式听力</span>
+        </button>
+
+        <div id="engine-status-bar" class="text-xs text-slate-500 flex items-center justify-between pt-1">
+          <span id="engine-mode-label" class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            当前模式：离线智能组文引擎（免 Key 立即可用）
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Story Reader, Audio Player & Quiz -->
+    <section class="lg:col-span-7 flex flex-col gap-5">
+
+      <!-- American English Audio Player Card -->
+      <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2 py-0.5 rounded-md bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 text-xs font-semibold">US English</span>
+            <span class="text-sm font-medium text-slate-200">美式口语听力播放器</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label for="voice-select" class="text-xs text-slate-400 hidden sm:inline">发音人:</label>
+            <select id="voice-select" class="bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-lg px-2.5 py-1.5 max-w-[170px] focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="">自动选择美式发音</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Playback Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2.5">
+            <button id="btn-play-pause" type="button" class="w-11 h-11 rounded-full bg-indigo-500 hover:bg-indigo-400 text-white flex items-center justify-center shadow transition">
+              <i id="icon-play-pause" data-lucide="play" class="w-5 h-5 ml-0.5"></i>
+            </button>
+            <button id="btn-stop" type="button" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition" title="停止并重置">
+              <i data-lucide="square" class="w-4 h-4"></i>
+            </button>
+            <button id="btn-repeat-sentence" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 flex items-center gap-1.5 transition">
+              <i data-lucide="repeat-1" class="w-3.5 h-3.5 text-indigo-400"></i>
+              <span>单句复读</span>
+            </button>
+          </div>
+
+          <!-- Speed Selector -->
+          <div class="flex items-center gap-1 bg-slate-800 p-1 rounded-xl">
+            <button type="button" data-rate="0.75" class="rate-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition">0.75x</button>
+            <button type="button" data-rate="0.9" class="rate-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-600 text-white transition">0.9x</button>
+            <button type="button" data-rate="1.0" class="rate-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition">1.0x</button>
+            <button type="button" data-rate="1.15" class="rate-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition">1.15x</button>
+          </div>
+        </div>
+
+        <!-- Progress & Status -->
+        <div class="mt-4 flex items-center justify-between text-xs text-slate-400">
+          <span id="audio-status-text">准备就绪 · 点击播放开始美式听力训练</span>
+          <span id="sentence-progress-text">0 / 0 句</span>
+        </div>
+        <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
+          <div id="audio-progress-bar" class="bg-indigo-400 h-full w-0 transition-all duration-300"></div>
+        </div>
+      </div>
+
+      <!-- Article & Quiz Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col overflow-hidden">
+        <!-- Toolbar -->
+        <div class="px-4 sm:px-6 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/60">
+          <div class="flex items-center gap-1 bg-slate-200/70 p-1 rounded-xl text-xs font-medium">
+            <button type="button" data-view-tab="read" class="view-tab-btn px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm transition">阅读与精听</button>
+            <button type="button" data-view-tab="quiz" class="view-tab-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">听写填空巩固</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="btn-toggle-blind" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+              <i data-lucide="eye-off" class="w-3.5 h-3.5 text-indigo-600"></i>
+              <span>盲听遮罩</span>
+            </button>
+            <button id="btn-toggle-cn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+              <i data-lucide="languages" class="w-3.5 h-3.5 text-indigo-600"></i>
+              <span>中文对照</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- View 1: Reading & Listening -->
+        <div id="panel-view-read" class="p-5 sm:p-7 space-y-5">
+          <div>
+            <div class="flex items-center gap-2 mb-1.5">
+              <span id="story-badge" class="text-xs font-semibold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700">生活故事 · B1</span>
+              <span class="text-xs text-slate-400">点击任意句子从该句朗读 · 点击黄色单词听发音</span>
+            </div>
+            <h3 id="story-title" class="text-xl sm:text-2xl font-bold text-slate-900 font-serif-reading"></h3>
+          </div>
+
+          <div id="story-body" class="font-serif-reading text-lg leading-relaxed text-slate-800 space-y-4 transition-all">
+            <!-- Sentences rendered here -->
+          </div>
+
+          <div id="story-cn-box" class="hidden pt-4 border-t border-slate-100">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">中文参考译文</h4>
+            <p id="story-cn-text" class="text-sm text-slate-600 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- View 2: Listening Cloze Quiz -->
+        <div id="panel-view-quiz" class="hidden p-5 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-indigo-50/70 border border-indigo-100 rounded-xl p-3.5">
+            <div class="text-xs text-indigo-900">
+              <strong>听写巩固模式：</strong>点击上方播放按钮听美式朗读，根据听到的内容填写空缺的今日生词。
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-check-quiz" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">检查答案</button>
+              <button id="btn-reveal-quiz" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium transition">显示答案</button>
+            </div>
+          </div>
+
+          <div id="quiz-body" class="font-serif-reading text-lg leading-loose text-slate-800 space-y-4">
+            <!-- Quiz rendered here -->
+          </div>
+          <div id="quiz-score-banner" class="hidden rounded-xl p-3 text-sm font-medium"></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Settings Modal (Gemini API Key for Vision OCR & Unlimited AI Stories) -->
+  <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-5 h-5 text-indigo-600"></i>
+          AI 引擎设置（可选增强）
+        </h3>
+        <button id="btn-close-settings" type="button" class="text-slate-400 hover:text-slate-700 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed">
+        本工具内置<strong>离线智能组文引擎</strong>，无需任何 Key 即可使用。如果你希望开启<strong>「拍照直接识图提取单词」</strong>以及<strong>「AI 无限自由创作任意题材英文短文」</strong>，可以填入免费的 Google Gemini API Key（仅保存在你本地浏览器中，不会上传到任何第三方服务器）。
+      </p>
+
+      <div>
+        <label for="input-api-key" class="block text-xs font-semibold text-slate-700 mb-1">Google Gemini API Key</label>
+        <input id="input-api-key" type="password" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="AIzaSy..." />
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="btn-clear-api-key" type="button" class="px-3 py-2 rounded-xl text-xs font-medium text-rose-600 hover:bg-rose-50 transition">清除 Key</button>
+        <button id="btn-save-api-key" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">保存设置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- History Modal -->
+  <div id="modal-history" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-xl space-y-4 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="history" class="w-5 h-5 text-indigo-600"></i>
+          最近生成与复习记录
+        </h3>
+        <button id="btn-close-history" type="button" class="text-slate-400 hover:text-slate-700 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="history-list" class="flex-1 overflow-y-auto space-y-2.5 pr-1">
+        <!-- History items -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    // Safe Storage Wrapper
+    const storage = {
+      get(key, fallback = null) {
+        try {
+          const val = localStorage.getItem(key);
+          return val ? JSON.parse(val) : fallback;
+        } catch {
+          return fallback;
+        }
+      },
+      set(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch {}
+      }
+    };
+
+    const PRESETS = {
+      daily: ['resilient', 'procrastinate', 'momentum', 'cherish', 'spontaneous'],
+      work: ['leverage', 'streamline', 'consensus', 'prioritize', 'breakthrough'],
+      tech: ['algorithm', 'ubiquitous', 'iterate', 'scalable', 'paradigm']
+    };
+
+    const state = {
+      words: [...PRESETS.daily],
+      genre: 'story',
+      level: 'B1',
+      apiKey: storage.get('vs_gemini_key', ''),
+      maimemoToken: storage.get('vs_maimemo_token', ''),
+      maimemoNotepads: [],
+      history: storage.get('vs_history', []),
+      currentStory: null,
+      blindMode: false,
+      showCn: false,
+      viewTab: 'read',
+      rate: 0.9,
+      isPlaying: false,
+      isPaused: false,
+      repeatSentence: false,
+      currentSentenceIdx: -1,
+      voices: [],
+      selectedVoiceURI: '',
+      photoBase64: null,
+      photoMime: 'image/jpeg'
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = el('toast');
+      el('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    function parseWords(raw) {
+      const tokens = raw
+        .split(/[\n,;，；\t]+/)
+        .map(s => s.trim().replace(/^[-*•\d.)\s]+/, '').replace(/[^a-zA-Z\s'-]/g, '').trim())
+        .filter(s => s.length >= 2 && s.length <= 32);
+      const unique = [];
+      const seen = new Set();
+      for (const w of tokens) {
+        const lower = w.toLowerCase();
+        if (!seen.has(lower)) {
+          seen.add(lower);
+          unique.push(w);
+        }
+      }
+      return unique.slice(0, 20);
+    }
+
+    function renderWordChips() {
+      const container = el('word-chips');
+      el('word-count-pill').textContent = `${state.words.length} 个单词`;
+      if (state.words.length === 0) {
+        container.innerHTML = '<span class="text-xs text-slate-400">暂无单词，请在上方输入或选择词单</span>';
+        return;
+      }
+      container.innerHTML = state.words.map((w, idx) => `
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-medium border border-indigo-100">
+          <button type="button" class="hover:underline speak-word-btn" data-word="${escapeHtml(w)}" title="点击听美式发音">${escapeHtml(w)}</button>
+          <button type="button" class="text-indigo-400 hover:text-rose-600 remove-word-btn" data-idx="${idx}" title="移除">&times;</button>
+        </span>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function generateOfflineStory(words, genre, level) {
+      const list = words.length ? words : ['resilient', 'momentum', 'focus'];
+      const w = (i) => list[i % list.length];
+      const joined = list.join(', ');
+
+      const templates = {
+        story: {
+          title: `A Morning That Changed Everything`,
+          sentences: [
+            `Maya sat by the window with her coffee, determined to stay ${w(0)} despite a busy week ahead.`,
+            `Instead of letting herself ${w(1)}, she wrote down three small goals in her notebook.`,
+            `Once she finished the first task, she immediately felt a wave of ${w(2)} carry her forward.`,
+            `By noon, she realized how important it is to ${w(3)} these quiet, focused mornings.`,
+            `Even a ${w(4)} decision to start early can turn an ordinary Tuesday into something memorable.`,
+            ...(list.length > 5 ? list.slice(5).map((extra) =>
+              `Later that afternoon, she reflected on "${extra}" and noticed how naturally it fit into her day.`
+            ) : [])
+          ],
+          cn: `玛雅端着咖啡坐在窗边，决心在忙碌的一周里保持坚韧。她没有让自己拖延，而是在笔记本上写下了三个小目标。完成第一项任务后，她立刻感受到一股推动力带着自己向前。到了中午，她意识到珍惜这样安静专注的清晨有多重要。哪怕是一个随性的早起决定，也能把平凡的周二变得令人难忘。（当前融合复习单词：${joined}）`
+        },
+        dialogue: {
+          title: `Coffee Break Catch-Up`,
+          sentences: [
+            `Alex: You seem really ${w(0)} today, Jordan. Did you finally finish the project?`,
+            `Jordan: Almost! I used to ${w(1)} on Mondays, but this time I built steady ${w(2)} right from the start.`,
+            `Alex: That's awesome. Honestly, we should ${w(3)} moments when work actually feels effortless.`,
+            `Jordan: Totally. Want to take a ${w(4)} walk around the block before our next call?`,
+            ...(list.length > 5 ? list.slice(5).map((extra) =>
+              `Alex: Sure! On the way, you can tell me more about how "${extra}" fits into the plan.`
+            ) : [])
+          ],
+          cn: `亚历克斯：“乔丹，你今天看起来很有韧性啊，项目终于做完了吗？” 乔丹：“快了！我以前周一总爱拖延，但这次从一开始就攒足了劲头。” 亚历克斯：“太棒了，说真的，工作顺手的时候真该好好珍惜。” 乔丹：“完全同意，下个会议前要不要来一次说走就走的散步？”（融合复习单词：${joined}）`
+        },
+        podcast: {
+          title: `Daily Mindset: Small Steps, Big Shifts`,
+          sentences: [
+            `Welcome back to Daily English Bites, where we turn everyday words into real listening practice.`,
+            `Today, let's talk about staying ${w(0)} when your schedule feels overwhelming.`,
+            `Many of us ${w(1)} simply because the first step looks too big.`,
+            `When you lower the bar, you build ${w(2)} without burning out.`,
+            `Take a second to ${w(3)} your progress, and leave room for ${w(4)} curiosity along the way.`,
+            ...(list.length > 5 ? list.slice(5).map((extra) =>
+              `Keep the word "${extra}" in mind as you practice speaking aloud today.`
+            ) : [])
+          ],
+          cn: `欢迎回到每日英语播客，在这里我们把日常词汇变成真实的听力练习。今天我们来聊聊日程排满时如何保持韧性。很多人拖延只是因为第一步看起来太难。当你降低门槛，就能在不精疲力竭的情况下建立动力。花点时间珍惜自己的进步，并在路上保留一点随性的好奇心。（融合复习单词：${joined}）`
+        },
+        news: {
+          title: `Weekly Innovation & Work Briefing`,
+          sentences: [
+            `Teams across the industry are adopting more ${w(0)} workflows to adapt to rapid change.`,
+            `Rather than letting teams ${w(1)} on complex decisions, leaders are encouraging faster feedback loops.`,
+            `This approach creates lasting ${w(2)} across product and engineering groups.`,
+            `Analysts also advise companies to ${w(3)} their core user trust while testing ${w(4)} ideas.`,
+            ...(list.length > 5 ? list.slice(5).map((extra) =>
+              `In addition, "${extra}" has emerged as a key concept in this quarter's strategy review.`
+            ) : [])
+          ],
+          cn: `各行各业的团队正在采用更具韧性的工作流程以适应快速变化。领导者不再让团队在复杂决策上拖延，而是鼓励更快的反馈循环。这种方法在产品与研发团队间创造了持久的推进力。分析人士也建议公司在测试创新想法的同时，珍惜并维护核心用户信任。（融合复习单词：${joined}）`
+        }
+      };
+
+      const chosen = templates[genre] || templates.story;
+      return {
+        id: Date.now(),
+        title: chosen.title,
+        sentences: chosen.sentences,
+        cn: chosen.cn,
+        words: [...list],
+        genre,
+        level,
+        source: 'offline',
+        createdAt: new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })
+      };
+    }
+
+    async function generateGeminiStory(words, genre, level, apiKey) {
+      const genreNames = {
+        story: 'engaging short story',
+        dialogue: 'natural American English two-person dialogue',
+        podcast: 'friendly American English podcast monologue',
+        news: 'concise modern tech/workplace briefing'
+      };
+      const prompt = `Write a natural, coherent ${genreNames[genre] || 'short story'} in American English at CEFR ${level} level (5 to 7 sentences).
+You MUST naturally include ALL of these target vocabulary words: ${words.join(', ')}.
+Return ONLY valid JSON with this exact schema (no markdown fences):
+{
+  "title": "Short English Title",
+  "sentences": ["Sentence 1.", "Sentence 2."],
+  "cn": "Natural Chinese translation of the full passage."
+}`;
+
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: 'application/json' }
+        })
+      });
+
+      if (!res.ok) throw new Error(`API 请求失败 (${res.status})`);
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) throw new Error('未获取到生成内容');
+      const parsed = JSON.parse(text);
+      return {
+        id: Date.now(),
+        title: parsed.title || 'Custom Vocabulary Story',
+        sentences: Array.isArray(parsed.sentences) ? parsed.sentences : [String(parsed.sentences || '')],
+        cn: parsed.cn || '',
+        words: [...words],
+        genre,
+        level,
+        source: 'gemini',
+        createdAt: new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })
+      };
+    }
+
+    function highlightSentenceHtml(sentence, words) {
+      let html = escapeHtml(sentence);
+      const sorted = [...words].sort((a, b) => b.length - a.length);
+      for (const word of sorted) {
+        const safeWord = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(`\\b(${safeWord}\\w*)\\b`, 'gi');
+        html = html.replace(regex, `<span class="vocab-highlight" data-speak-word="$1" title="点击听单词发音">$1</span>`);
+      }
+      return html;
+    }
+
+    function renderStory() {
+      const story = state.currentStory;
+      if (!story) return;
+
+      const genreLabels = { story: '生活故事', dialogue: '美式对话', podcast: '播客独白', news: '职场简报' };
+      el('story-badge').textContent = `${genreLabels[story.genre] || '短文'} · ${story.level} ${story.source === 'gemini' ? '· AI 生成' : ''}`;
+      el('story-title').textContent = story.title;
+      el('story-cn-text').textContent = story.cn;
+
+      const body = el('story-body');
+      body.classList.toggle('blind-blur', state.blindMode);
+
+      body.innerHTML = story.sentences.map((s, idx) => `
+        <p class="sentence-line cursor-pointer rounded-lg px-2 py-1 -mx-2 hover:bg-slate-50 transition ${idx === state.currentSentenceIdx ? 'sentence-active' : ''}" data-s-idx="${idx}">
+          ${highlightSentenceHtml(s, story.words)}
+        </p>
+      `).join('');
+
+      el('story-cn-box').classList.toggle('hidden', !state.showCn);
+      renderQuiz();
+      updateAudioProgressUI();
+    }
+
+    function renderQuiz() {
+      const story = state.currentStory;
+      if (!story) return;
+      const quizBody = el('quiz-body');
+      el('quiz-score-banner').classList.add('hidden');
+
+      const sorted = [...story.words].sort((a, b) => b.length - a.length);
+      let blankIdx = 0;
+
+      quizBody.innerHTML = story.sentences.map((s) => {
+        let lineHtml = escapeHtml(s);
+        for (const word of sorted) {
+          const safeWord = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const regex = new RegExp(`\\b(${safeWord})\\b`, 'i');
+          if (regex.test(lineHtml)) {
+            lineHtml = lineHtml.replace(regex, (match) => {
+              const id = `quiz-input-${blankIdx++}`;
+              return `<input id="${id}" data-answer="${escapeHtml(match)}" type="text" autocomplete="off" spellcheck="false" class="quiz-blank inline-block w-32 px-2 py-0.5 mx-1 text-center text-base font-sans font-semibold border-b-2 border-indigo-400 bg-indigo-50/50 rounded-t focus:outline-none focus:bg-white focus:border-indigo-600" placeholder="听写填空" />`;
+            });
+          }
+        }
+        return `<p>${lineHtml}</p>`;
+      }).join('');
+    }
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const all = window.speechSynthesis.getVoices();
+      const usVoices = all.filter(v => v.lang === 'en-US' || v.lang === 'en_US');
+      const enVoices = usVoices.length ? usVoices : all.filter(v => v.lang.startsWith('en'));
+      state.voices = enVoices;
+
+      const select = el('voice-select');
+      const prev = select.value;
+      select.innerHTML = '<option value="">自动选择美式发音</option>' +
+        enVoices.map(v => `<option value="${escapeHtml(v.voiceURI)}">${escapeHtml(v.name)} (${v.lang})</option>`).join('');
+      if (prev) select.value = prev;
+    }
+
+    function getChosenVoice() {
+      if (!state.voices.length) return null;
+      if (state.selectedVoiceURI) {
+        const found = state.voices.find(v => v.voiceURI === state.selectedVoiceURI);
+        if (found) return found;
+      }
+      return state.voices.find(v => /samantha|google us|aria|guy|jenny|alex|natural/i.test(v.name)) || state.voices[0];
+    }
+
+    function speakSingleWord(word) {
+      if (!('speechSynthesis' in window)) {
+        showToast('当前浏览器不支持语音合成，建议使用 Chrome / Edge / Safari');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      state.isPlaying = false;
+      updatePlayIcon();
+      const utter = new SpeechSynthesisUtterance(word);
+      utter.lang = 'en-US';
+      utter.rate = Math.min(1.0, state.rate);
+      const v = getChosenVoice();
+      if (v) utter.voice = v;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakSentenceAt(idx) {
+      const story = state.currentStory;
+      if (!story || !('speechSynthesis' in window)) return;
+      if (idx >= story.sentences.length) {
+        stopPlayback();
+        el('audio-status-text').textContent = '本篇听力播放完成！可切换「听写填空」巩固';
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      state.isPlaying = true;
+      state.isPaused = false;
+      state.currentSentenceIdx = idx;
+      renderStory();
+      updatePlayIcon();
+
+      const text = story.sentences[idx];
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = state.rate;
+      const v = getChosenVoice();
+      if (v) utter.voice = v;
+
+      el('audio-status-text').textContent = `正在朗读第 ${idx + 1} 句 (${state.rate}x 美式发音)...`;
+
+      utter.onend = () => {
+        if (!state.isPlaying) return;
+        if (state.repeatSentence) {
+          speakSentenceAt(idx);
+        } else {
+          speakSentenceAt(idx + 1);
+        }
+      };
+      utter.onerror = () => {
+        state.isPlaying = false;
+        updatePlayIcon();
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopPlayback() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      state.isPlaying = false;
+      state.isPaused = false;
+      state.currentSentenceIdx = -1;
+      updatePlayIcon();
+      renderStory();
+      el('audio-status-text').textContent = '已停止 · 点击播放从头开始';
+    }
+
+    function updatePlayIcon() {
+      const icon = el('icon-play-pause');
+      icon.setAttribute('data-lucide', state.isPlaying ? 'pause' : 'play');
+      lucide.createIcons();
+    }
+
+    function updateAudioProgressUI() {
+      const total = state.currentStory ? state.currentStory.sentences.length : 0;
+      const cur = state.currentSentenceIdx >= 0 ? state.currentSentenceIdx + 1 : 0;
+      el('sentence-progress-text').textContent = `${cur} / ${total} 句`;
+      const pct = total > 0 ? Math.round((cur / total) * 100) : 0;
+      el('audio-progress-bar').style.width = `${pct}%`;
+    }
+
+    function saveToHistory(story) {
+      state.history = [story, ...state.history.filter(h => h.id !== story.id)].slice(0, 15);
+      storage.set('vs_history', state.history);
+      el('history-badge').textContent = String(state.history.length);
+    }
+
+    function renderHistoryModal() {
+      const list = el('history-list');
+      if (!state.history.length) {
+        list.innerHTML = '<p class="text-sm text-slate-400 text-center py-6">还没有历史记录，快去生成第一篇听力短文吧！</p>';
+        return;
+      }
+      list.innerHTML = state.history.map((h, i) => `
+        <div class="p-3 rounded-xl border border-slate-200 hover:border-indigo-300 bg-slate-50/50 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-slate-800 truncate">${escapeHtml(h.title)}</div>
+            <div class="text-xs text-slate-500 truncate mt-0.5">${escapeHtml(h.words.join(', '))} · ${h.createdAt || ''}</div>
+          </div>
+          <button type="button" data-load-history="${i}" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold shrink-0">载入</button>
+        </div>
+      `).join('');
+    }
+
+    async function handleGenerate() {
+      const raw = el('vocab-textarea').value.trim();
+      if (raw) state.words = parseWords(raw);
+      if (state.words.length === 0) {
+        showToast('请先输入或导入至少 1 个英语单词');
+        return;
+      }
+      renderWordChips();
+      stopPlayback();
+
+      const btn = el('btn-generate');
+      btn.disabled = true;
+      btn.classList.add('opacity-75');
+
+      try {
+        let story;
+        if (state.apiKey) {
+          el('audio-status-text').textContent = 'AI 正在为你量身创作美式英语短文...';
+          story = await generateGeminiStory(state.words, state.genre, state.level, state.apiKey);
+        } else {
+          story = generateOfflineStory(state.words, state.genre, state.level);
+        }
+        state.currentStory = story;
+        saveToHistory(story);
+        renderStory();
+        showToast('短文已生成！点击播放即可开始美式听力训练');
+      } catch (err) {
+        showToast(`AI 生成遇到问题，已自动切换离线引擎 (${err.message})`);
+        state.currentStory = generateOfflineStory(state.words, state.genre, state.level);
+        saveToHistory(state.currentStory);
+        renderStory();
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-75');
+      }
+    }
+
+    async function handlePhotoOCR() {
+      if (!state.photoBase64) return;
+      if (!state.apiKey) {
+        showToast('请先在右上角「AI 引擎设置」中填入免费 Gemini API Key 以开启拍照识词');
+        el('modal-settings').classList.remove('hidden');
+        return;
+      }
+      const btn = el('btn-ocr-extract');
+      btn.disabled = true;
+      el('ocr-btn-label').textContent = '正在识别图片中的英语单词...';
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: 'Extract the English vocabulary words or key phrases shown in this image (from a study app, book, or notes). Return ONLY a comma-separated list of the English words, up to 15 words.' },
+                { inlineData: { mimeType: state.photoMime, data: state.photoBase64 } }
+              ]
+            }]
+          })
+        });
+        if (!res.ok) throw new Error(`识别失败 (${res.status})`);
+        const data = await res.json();
+        const extracted = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const parsed = parseWords(extracted);
+        if (!parsed.length) throw new Error('未在图片中识别到有效英文单词');
+        state.words = parsed;
+        el('vocab-textarea').value = parsed.join(', ');
+        renderWordChips();
+        showToast(`成功提取 ${parsed.length} 个单词！点击下方生成文章`);
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
+        el('ocr-btn-label').textContent = '智能提取图片中的单词';
+      }
+    }
+
+    function updateEngineLabel() {
+      const label = el('engine-mode-label');
+      if (state.apiKey) {
+        label.innerHTML = '<span class="w-2 h-2 rounded-full bg-indigo-500"></span> 当前模式：Gemini AI 增强模式（支持拍照识图 + 自由创作）';
+      } else {
+        label.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> 当前模式：离线智能组文引擎（免 Key 立即可用）';
+      }
+    }
+
+
+    async function maimemoFetch(endpoint, method = 'GET', body = null) {
+      const token = (state.maimemoToken || '').trim();
+      if (!token) throw new Error('请先填入并保存墨墨开放 API Token');
+      const opts = {
+        method,
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        }
+      };
+      if (body !== null) opts.body = JSON.stringify(body);
+      const res = await fetch(`https://open.maimemo.com/open/api/v1${endpoint}`, opts);
+      if (res.status === 401 || res.status === 403) {
+        throw new Error('Token 无效或已过期，请在墨墨 App 重新复制');
+      }
+      if (!res.ok) throw new Error(`墨墨接口返回错误 (${res.status})`);
+      return await res.json();
+    }
+
+    async function fetchMaiMemoTodayWords() {
+      const statusEl = el('maimemo-sync-status');
+      statusEl.classList.remove('hidden', 'text-rose-600', 'text-emerald-700');
+      statusEl.classList.add('text-slate-500');
+      statusEl.textContent = '正在连接墨墨开放 API 拉取今日单词...';
+
+      const scope = el('maimemo-scope').value;
+      const payload = scope === 'new' ? { is_new: true } : scope === 'forget' ? { is_finished: true } : {};
+
+      try {
+        const data = await maimemoFetch('/study/get_today_items', 'POST', payload);
+        let items = Array.isArray(data?.data) ? data.data : (Array.isArray(data?.items) ? data.items : (Array.isArray(data) ? data : []));
+        if (scope === 'forget') {
+          items = items.filter(it => it.first_response === 'FORGET' || it.forget_count > 0);
+        }
+        let spellings = items.map(it => it.spelling || it.word || it.voc?.spelling).filter(Boolean);
+
+        // If items only have voc_id without spelling, resolve via /vocabulary/query
+        if (!spellings.length && items.length) {
+          const ids = items.map(it => it.voc_id || it.id).filter(Boolean).slice(0, 30);
+          if (ids.length) {
+            const vData = await maimemoFetch('/vocabulary/query', 'POST', { ids });
+            const vList = Array.isArray(vData?.data) ? vData.data : (Array.isArray(vData) ? vData : []);
+            spellings = vList.map(v => v.spelling || v.word).filter(Boolean);
+          }
+        }
+
+        const parsed = parseWords(spellings.join(', '));
+        if (!parsed.length) {
+          statusEl.textContent = '今日该分类下暂无同步单词（请确认墨墨 App 已开启自动同步）。';
+          return;
+        }
+        state.words = parsed;
+        el('vocab-textarea').value = parsed.join(', ');
+        renderWordChips();
+        statusEl.classList.remove('text-slate-500');
+        statusEl.classList.add('text-emerald-700');
+        statusEl.textContent = `已从墨墨同步 ${parsed.length} 个单词！点击下方「生成专属文章」即可开始听力复习。`;
+        showToast(`成功同步 ${parsed.length} 个墨墨今日单词`);
+      } catch (err) {
+        statusEl.classList.remove('text-slate-500');
+        statusEl.classList.add('text-rose-600');
+        if (err instanceof TypeError) {
+          statusEl.textContent = '浏览器跨域策略(CORS)拦截了直连请求：可将本页面保存后配合本地代理，或直接使用「拍照」截屏墨墨今日词表导入。';
+        } else {
+          statusEl.textContent = err.message;
+        }
+      }
+    }
+
+    async function fetchMaiMemoNotepads() {
+      const statusEl = el('maimemo-sync-status');
+      statusEl.classList.remove('hidden', 'text-rose-600', 'text-emerald-700');
+      statusEl.classList.add('text-slate-500');
+      statusEl.textContent = '正在读取墨墨云词本列表...';
+
+      try {
+        const data = await maimemoFetch('/notepads', 'GET');
+        const list = data?.data?.notepads || data?.notepads || (Array.isArray(data?.data) ? data.data : []);
+        state.maimemoNotepads = list;
+        if (!list.length) {
+          statusEl.textContent = '未找到云词本。';
+          return;
+        }
+        const sel = el('maimemo-notepad-select');
+        sel.innerHTML = list.map((np, i) => `<option value="${i}">${escapeHtml(np.title || np.name || '未命名词本')}</option>`).join('');
+        el('maimemo-notepad-box').classList.remove('hidden');
+        statusEl.textContent = `找到 ${list.length} 个云词本，请选择后点击导入。`;
+      } catch (err) {
+        statusEl.classList.remove('text-slate-500');
+        statusEl.classList.add('text-rose-600');
+        statusEl.textContent = err instanceof TypeError
+          ? '浏览器跨域策略(CORS)拦截了直连请求：可使用「拍照」截屏墨墨词表导入。'
+          : err.message;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      if ('speechSynthesis' in window) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+
+      el('vocab-textarea').value = state.words.join(', ');
+      if (state.maimemoToken) el('maimemo-token-input').value = state.maimemoToken;
+      el('history-badge').textContent = String(state.history.length);
+      updateEngineLabel();
+      renderWordChips();
+      state.currentStory = generateOfflineStory(state.words, state.genre, state.level);
+      renderStory();
+
+      document.querySelectorAll('.input-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.inputTab;
+          document.querySelectorAll('.input-tab-btn').forEach(b => {
+            b.classList.remove('bg-white', 'text-indigo-600', 'shadow-sm');
+            b.classList.add('text-slate-600');
+          });
+          btn.classList.add('bg-white', 'text-indigo-600', 'shadow-sm');
+          btn.classList.remove('text-slate-600');
+          ['text', 'maimemo', 'photo', 'file'].forEach(t => el(`panel-input-${t}`).classList.toggle('hidden', t !== tab));
+        });
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const list = PRESETS[btn.dataset.preset] || PRESETS.daily;
+          state.words = [...list];
+          el('vocab-textarea').value = list.join(', ');
+          renderWordChips();
+          handleGenerate();
+        });
+      });
+
+      el('vocab-textarea').addEventListener('input', (e) => {
+        state.words = parseWords(e.target.value);
+        renderWordChips();
+      });
+
+      el('word-chips').addEventListener('click', (e) => {
+        const speakBtn = e.target.closest('.speak-word-btn');
+        if (speakBtn) {
+          speakSingleWord(speakBtn.dataset.word);
+          return;
+        }
+        const rmBtn = e.target.closest('.remove-word-btn');
+        if (rmBtn) {
+          const idx = Number(rmBtn.dataset.idx);
+          state.words.splice(idx, 1);
+          el('vocab-textarea').value = state.words.join(', ');
+          renderWordChips();
+        }
+      });
+
+      el('btn-clear-words').addEventListener('click', () => {
+        state.words = [];
+        el('vocab-textarea').value = '';
+        renderWordChips();
+      });
+
+      el('photo-upload').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        state.photoMime = file.type || 'image/jpeg';
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = reader.result;
+          el('photo-preview-img').src = dataUrl;
+          state.photoBase64 = dataUrl.split(',')[1];
+          el('photo-preview-box').classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      el('btn-clear-photo').addEventListener('click', () => {
+        state.photoBase64 = null;
+        el('photo-upload').value = '';
+        el('photo-preview-box').classList.add('hidden');
+      });
+
+      el('btn-ocr-extract').addEventListener('click', handlePhotoOCR);
+
+      el('vocab-file-upload').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const parsed = parseWords(String(reader.result || ''));
+          if (!parsed.length) {
+            showToast('文件中未找到有效的英语单词');
+            return;
+          }
+          state.words = parsed;
+          el('vocab-textarea').value = parsed.join(', ');
+          renderWordChips();
+          showToast(`成功从词本导入 ${parsed.length} 个单词`);
+        };
+        reader.readAsText(file);
+      });
+
+      el('select-genre').addEventListener('change', (e) => state.genre = e.target.value);
+      el('select-level').addEventListener('change', (e) => state.level = e.target.value);
+
+      el('btn-save-maimemo-token').addEventListener('click', () => {
+        state.maimemoToken = el('maimemo-token-input').value.trim();
+        storage.set('vs_maimemo_token', state.maimemoToken);
+        showToast(state.maimemoToken ? '墨墨 Token 已保存' : '已清空墨墨 Token');
+      });
+      el('btn-maimemo-today').addEventListener('click', fetchMaiMemoTodayWords);
+      el('btn-maimemo-notepads').addEventListener('click', fetchMaiMemoNotepads);
+      el('btn-maimemo-load-notepad').addEventListener('click', async () => {
+        const idx = Number(el('maimemo-notepad-select').value);
+        const np = state.maimemoNotepads[idx];
+        if (!np) return;
+        let content = np.content || '';
+        if (!content && np.id) {
+          try {
+            const detail = await maimemoFetch(`/notepads/${encodeURIComponent(np.id)}`, 'GET');
+            content = detail?.data?.notepad?.content || detail?.notepad?.content || '';
+          } catch (err) {
+            showToast(err.message);
+            return;
+          }
+        }
+        const parsed = parseWords(content);
+        if (!parsed.length) {
+          showToast('该云词本中未解析到英文单词');
+          return;
+        }
+        state.words = parsed;
+        el('vocab-textarea').value = parsed.join(', ');
+        renderWordChips();
+        showToast(`已从云词本导入 ${parsed.length} 个单词`);
+      });
+
+      el('btn-generate').addEventListener('click', handleGenerate);
+
+      el('voice-select').addEventListener('change', (e) => state.selectedVoiceURI = e.target.value);
+
+      el('btn-play-pause').addEventListener('click', () => {
+        if (!state.currentStory) return;
+        if (state.isPlaying) {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+          state.isPlaying = false;
+          updatePlayIcon();
+          el('audio-status-text').textContent = '已暂停 · 点击继续朗读';
+        } else {
+          const startIdx = state.currentSentenceIdx >= 0 ? state.currentSentenceIdx : 0;
+          speakSentenceAt(startIdx);
+        }
+      });
+
+      el('btn-stop').addEventListener('click', stopPlayback);
+
+      el('btn-repeat-sentence').addEventListener('click', () => {
+        state.repeatSentence = !state.repeatSentence;
+        const btn = el('btn-repeat-sentence');
+        btn.classList.toggle('bg-indigo-600', state.repeatSentence);
+        btn.classList.toggle('bg-slate-800', !state.repeatSentence);
+        showToast(state.repeatSentence ? '已开启单句循环复读' : '已切换为全文连读');
+      });
+
+      document.querySelectorAll('.rate-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.rate = Number(btn.dataset.rate);
+          document.querySelectorAll('.rate-btn').forEach(b => {
+            b.classList.remove('bg-indigo-600', 'text-white');
+            b.classList.add('text-slate-300');
+          });
+          btn.classList.add('bg-indigo-600', 'text-white');
+          btn.classList.remove('text-slate-300');
+          if (state.isPlaying && state.currentSentenceIdx >= 0) {
+            speakSentenceAt(state.currentSentenceIdx);
+          }
+        });
+      });
+
+      el('story-body').addEventListener('click', (e) => {
+        const wordEl = e.target.closest('[data-speak-word]');
+        if (wordEl) {
+          e.stopPropagation();
+          speakSingleWord(wordEl.dataset.speakWord);
+          return;
+        }
+        const lineEl = e.target.closest('.sentence-line');
+        if (lineEl) {
+          speakSentenceAt(Number(lineEl.dataset.sIdx));
+        }
+      });
+
+      document.querySelectorAll('.view-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.viewTab;
+          state.viewTab = tab;
+          document.querySelectorAll('.view-tab-btn').forEach(b => {
+            b.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+            b.classList.add('text-slate-600');
+          });
+          btn.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+          btn.classList.remove('text-slate-600');
+          el('panel-view-read').classList.toggle('hidden', tab !== 'read');
+          el('panel-view-quiz').classList.toggle('hidden', tab !== 'quiz');
+        });
+      });
+
+      el('btn-toggle-blind').addEventListener('click', () => {
+        state.blindMode = !state.blindMode;
+        el('story-body').classList.toggle('blind-blur', state.blindMode);
+        el('btn-toggle-blind').classList.toggle('border-indigo-500', state.blindMode);
+        el('btn-toggle-blind').classList.toggle('bg-indigo-50', state.blindMode);
+      });
+
+      el('btn-toggle-cn').addEventListener('click', () => {
+        state.showCn = !state.showCn;
+        el('story-cn-box').classList.toggle('hidden', !state.showCn);
+      });
+
+      el('btn-check-quiz').addEventListener('click', () => {
+        const inputs = document.querySelectorAll('.quiz-blank');
+        if (!inputs.length) return;
+        let correct = 0;
+        inputs.forEach(inp => {
+          const ans = inp.dataset.answer.trim().toLowerCase();
+          const val = inp.value.trim().toLowerCase();
+          inp.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+          if (val === ans) {
+            correct++;
+            inp.classList.add('border-emerald-500', 'bg-emerald-50');
+          } else {
+            inp.classList.add('border-rose-500', 'bg-rose-50');
+          }
+        });
+        const banner = el('quiz-score-banner');
+        banner.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'bg-amber-50', 'text-amber-800');
+        if (correct === inputs.length) {
+          banner.classList.add('bg-emerald-50', 'text-emerald-800');
+          banner.textContent = `太棒了！全部 ${inputs.length} 个空都拼写正确！`;
+        } else {
+          banner.classList.add('bg-amber-50', 'text-amber-800');
+          banner.textContent = `答对 ${correct} / ${inputs.length} 个，标红的空可以再听一遍美式朗读试试！`;
+        }
+      });
+
+      el('btn-reveal-quiz').addEventListener('click', () => {
+        document.querySelectorAll('.quiz-blank').forEach(inp => {
+          inp.value = inp.dataset.answer;
+          inp.classList.remove('border-rose-500', 'bg-rose-50');
+          inp.classList.add('border-emerald-500', 'bg-emerald-50');
+        });
+      });
+
+      el('btn-settings').addEventListener('click', () => {
+        el('input-api-key').value = state.apiKey || '';
+        el('modal-settings').classList.remove('hidden');
+      });
+      el('btn-close-settings').addEventListener('click', () => el('modal-settings').classList.add('hidden'));
+      el('btn-save-api-key').addEventListener('click', () => {
+        state.apiKey = el('input-api-key').value.trim();
+        storage.set('vs_gemini_key', state.apiKey);
+        updateEngineLabel();
+        el('modal-settings').classList.add('hidden');
+        showToast(state.apiKey ? '已启用 Gemini AI 增强模式' : '已保存，当前使用离线引擎');
+      });
+      el('btn-clear-api-key').addEventListener('click', () => {
+        state.apiKey = '';
+        el('input-api-key').value = '';
+        storage.set('vs_gemini_key', '');
+        updateEngineLabel();
+        el('modal-settings').classList.add('hidden');
+        showToast('已清除 API Key，切换为离线引擎');
+      });
+
+      el('btn-history').addEventListener('click', () => {
+        renderHistoryModal();
+        el('modal-history').classList.remove('hidden');
+      });
+      el('btn-close-history').addEventListener('click', () => el('modal-history').classList.add('hidden'));
+      el('history-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-load-history]');
+        if (!btn) return;
+        const item = state.history[Number(btn.dataset.loadHistory)];
+        if (item) {
+          stopPlayback();
+          state.currentStory = item;
+          state.words = [...item.words];
+          el('vocab-textarea').value = item.words.join(', ');
+          renderWordChips();
+          renderStory();
+          el('modal-history').classList.add('hidden');
+          showToast('已载入历史短文');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
