@@ -158,7 +158,7 @@
             <i data-lucide="upload-cloud" class="w-8 h-8 text-indigo-500 mb-2"></i>
             <span class="text-sm font-medium text-slate-700">导入背单词 App 导出的词本 (.txt / .csv)</span>
             <span class="text-xs text-slate-400 mt-1">兼容墨墨、欧路词典、扇贝、Anki 等导出的文本或表格</span>
-            <input id="vocab-file-upload" type="file" accept=".txt,.csv" class="hidden" />
+            <input id="vocab-file-upload" type="file" accept=".txt,.csv,.json" class="hidden" />
           </label>
           <p class="text-xs text-slate-500 leading-relaxed bg-slate-50 p-2.5 rounded-lg border border-slate-100">
             <strong>小提示：</strong>如果使用墨墨背单词，可以直接切换到「墨墨直连」标签页，用官方开放 API 免费同步今日生词，无需付费导出。
@@ -183,11 +183,12 @@
 
           <div class="grid grid-cols-5 gap-2">
             <select id="maimemo-scope" class="col-span-2 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="all">今日全部词</option>
+              <option value="all">今日学习词</option>
+              <option value="yesterday">昨日学习词</option>
+              <option value="month">近30天已学</option>
+              <option value="sticking">历史顽固词</option>
               <option value="new">今日新学词</option>
               <option value="forget">今日遗忘词</option>
-              <option value="history">历史已学词</option>
-              <option value="sticking">顽固难记词</option>
             </select>
             <button id="btn-maimemo-today" type="button" class="col-span-3 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
               <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
@@ -213,7 +214,10 @@
         <div class="mt-4 pt-3 border-t border-slate-100">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-medium text-slate-500">已识别待复习单词（点击可单独听发音）</span>
-            <button id="btn-clear-words" type="button" class="text-xs text-slate-400 hover:text-rose-500 transition">清空</button>
+            <div class="flex items-center gap-2.5">
+              <button id="btn-export-words-txt" type="button" class="text-xs text-indigo-600 hover:text-indigo-800 font-medium transition">导出词单(.txt)</button>
+              <button id="btn-clear-words" type="button" class="text-xs text-slate-400 hover:text-rose-500 transition">清空</button>
+            </div>
           </div>
           <div id="word-chips" class="flex flex-wrap gap-1.5 min-h-[28px]">
             <!-- Chips injected by JS -->
@@ -457,6 +461,19 @@
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
+      <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3 space-y-2.5">
+        <div class="text-xs text-indigo-950 font-medium">跨设备免外网同步（电脑提取后，发微信到手机离线打开）：</div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-export-sync-code" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">复制同步口令</button>
+          <button id="btn-export-json" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-indigo-200 hover:bg-indigo-50 text-indigo-700 text-xs font-semibold transition">下载学习包 (.json)</button>
+          <button id="btn-toggle-import-sync" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">粘贴同步口令</button>
+        </div>
+        <div id="import-sync-box" class="hidden space-y-2 pt-1">
+          <textarea id="import-sync-textarea" rows="2" class="w-full rounded-lg border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="粘贴从电脑复制的 VS1:... 同步口令..."></textarea>
+          <button id="btn-apply-sync-code" type="button" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">立即载入到当前设备</button>
+        </div>
+      </div>
+
       <div id="history-list" class="flex-1 overflow-y-auto space-y-2.5 pr-1">
         <!-- History items -->
       </div>
@@ -543,7 +560,7 @@
           unique.push(w);
         }
       }
-      return unique.slice(0, 20);
+      return unique.slice(0, 100);
     }
 
     function renderWordChips() {
@@ -925,7 +942,7 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
         let story;
         if (state.apiKey) {
           el('audio-status-text').textContent = 'AI 正在为你量身创作美式英语短文...';
-          story = await generateAIStory(state.words, state.genre, state.level, state.apiKey, state.aiProvider);
+          story = await generateAIStory(state.words.slice(0, 15), state.genre, state.level, state.apiKey, state.aiProvider);
         } else {
           story = generateOfflineStory(state.words, state.genre, state.level);
         }
@@ -1058,10 +1075,10 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
       statusEl.textContent = '正在连接墨墨开放 API 拉取今日单词...';
 
       const scope = el('maimemo-scope').value;
-      const isHistoryQuery = scope === 'history' || scope === 'sticking';
+      const isHistoryQuery = ['yesterday', 'month', 'sticking'].includes(scope);
       const endpoint = isHistoryQuery ? '/study/query_study_records' : '/study/get_today_items';
       const payload = isHistoryQuery
-        ? (scope === 'sticking' ? { tags: 'STICKING', limit: 30 } : { limit: 20 })
+        ? (scope === 'sticking' ? { tags: 'STICKING', limit: 100 } : { limit: 500 })
         : (scope === 'new' ? { is_new: true } : scope === 'forget' ? { is_finished: true } : {});
 
       try {
@@ -1085,12 +1102,25 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
         let items = extractArray(data?.data ?? data);
         if (scope === 'forget') {
           items = items.filter(it => it && (it.first_response === 'FORGET' || it.forget_count > 0));
+        } else if (scope === 'yesterday' || scope === 'month') {
+          const nowUtc8 = new Date(Date.now() + 8 * 3600 * 1000);
+          const yestUtc8 = new Date(nowUtc8.getTime() - 86400 * 1000);
+          const yestStr = yestUtc8.toISOString().slice(0, 10);
+          const monthCutoff = nowUtc8.getTime() - 30 * 86400 * 1000;
+          const dated = items.filter(it => {
+            const rawDate = it?.last_study_date || it?.study_date || it?.updated_at || it?.created_at;
+            if (!rawDate) return false;
+            const dStr = String(rawDate).slice(0, 10);
+            if (scope === 'yesterday') return dStr === yestStr;
+            return new Date(rawDate).getTime() >= monthCutoff;
+          });
+          if (dated.length || scope === 'yesterday') items = dated;
         }
         let spellings = items.map(it => typeof it === 'string' ? (/^[a-zA-Z'-]+$/.test(it) ? it : '') : (it?.spelling || it?.word || it?.voc?.spelling)).filter(Boolean);
 
         // If items only have voc_id without spelling, resolve via /vocabulary/query
         if (!spellings.length && items.length) {
-          const ids = items.map(it => it?.voc_id || it?.vocId || it?.vocabulary_id || it?.id).filter(Boolean).slice(0, 30);
+          const ids = items.map(it => it?.voc_id || it?.vocId || it?.vocabulary_id || it?.id).filter(Boolean).slice(0, 100);
           if (ids.length) {
             const vData = await maimemoFetch('/vocabulary/query', 'POST', { ids });
             const vList = extractArray(vData?.data ?? vData);
@@ -1386,6 +1416,53 @@ Return ONLY valid JSON array of objects: [{"word": "...", "note": "..."}]`;
       renderRoots();
     }
 
+
+    function buildStudyPack() {
+      return {
+        v: 1,
+        words: state.words,
+        story: state.currentStory,
+        roots: state.wordRoots
+      };
+    }
+
+    function applyStudyPack(pack) {
+      if (!pack || (!Array.isArray(pack.words) && !pack.story)) return false;
+      stopPlayback();
+      if (Array.isArray(pack.words) && pack.words.length) {
+        state.words = [...pack.words];
+        el('vocab-textarea').value = state.words.join(', ');
+      }
+      if (pack.story) {
+        state.currentStory = pack.story;
+        saveToHistory(pack.story);
+      }
+      renderWordChips();
+      if (Array.isArray(pack.roots) && pack.roots.length) {
+        state.wordRoots = pack.roots;
+        renderRoots();
+      }
+      renderStory();
+      return true;
+    }
+
+    function encodeSyncCode(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = '';
+      for (const b of bytes) bin += String.fromCharCode(b);
+      return 'VS1:' + btoa(bin);
+    }
+
+    function decodeSyncCode(code) {
+      const trimmed = String(code || '').trim();
+      if (!trimmed.startsWith('VS1:')) throw new Error('口令格式不正确（需以 VS1: 开头）');
+      const bin = atob(trimmed.slice(4));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
       if ('speechSynthesis' in window) {
@@ -1445,6 +1522,20 @@ Return ONLY valid JSON array of objects: [{"word": "...", "note": "..."}]`;
         }
       });
 
+      el('btn-export-words-txt').addEventListener('click', () => {
+        if (!state.words.length) {
+          showToast('当前没有可导出的单词');
+          return;
+        }
+        const blob = new Blob([state.words.join('\n')], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `maimemo-words-${new Date().toISOString().slice(0, 10)}.txt`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast(`已导出 ${state.words.length} 个单词为 TXT`);
+      });
       el('btn-clear-words').addEventListener('click', () => {
         state.words = [];
         el('vocab-textarea').value = '';
@@ -1478,7 +1569,17 @@ Return ONLY valid JSON array of objects: [{"word": "...", "note": "..."}]`;
         if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
-          const parsed = parseWords(String(reader.result || ''));
+          const rawText = String(reader.result || '');
+          if (file.name.toLowerCase().endsWith('.json')) {
+            try {
+              const pack = JSON.parse(rawText);
+              if (applyStudyPack(pack)) {
+                showToast('成功导入离线学习包！');
+                return;
+              }
+            } catch {}
+          }
+          const parsed = parseWords(rawText);
           if (!parsed.length) {
             showToast('文件中未找到有效的英语单词');
             return;
@@ -1704,6 +1805,48 @@ Return ONLY valid JSON array of objects: [{"word": "...", "note": "..."}]`;
         renderHistoryModal();
         el('modal-history').classList.remove('hidden');
       });
+
+      el('btn-export-sync-code').addEventListener('click', async () => {
+        const code = encodeSyncCode(buildStudyPack());
+        try {
+          await navigator.clipboard.writeText(code);
+          showToast('同步口令已复制！发到手机后点「粘贴同步口令」即可离线打开');
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = code;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('同步口令已复制！');
+        }
+      });
+      el('btn-export-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(buildStudyPack(), null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `vocab-pack-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('已下载离线学习包 (.json)');
+      });
+      el('btn-toggle-import-sync').addEventListener('click', () => {
+        el('import-sync-box').classList.toggle('hidden');
+      });
+      el('btn-apply-sync-code').addEventListener('click', () => {
+        try {
+          const pack = decodeSyncCode(el('import-sync-textarea').value);
+          if (!applyStudyPack(pack)) throw new Error('口令内容为空');
+          el('import-sync-textarea').value = '';
+          el('import-sync-box').classList.add('hidden');
+          el('modal-history').classList.add('hidden');
+          showToast('同步成功！已离线载入全部单词、短文与词根');
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
       el('btn-close-history').addEventListener('click', () => el('modal-history').classList.add('hidden'));
       el('history-list').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-load-history]');
