@@ -176,6 +176,11 @@
             <button id="btn-save-maimemo-token" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold shrink-0 transition">保存</button>
           </div>
 
+          <div class="flex gap-2">
+            <input id="maimemo-proxy-input" type="url" class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="中转代理网址（如 Cloudflare Worker，解决跨域）" />
+            <button id="btn-save-maimemo-proxy" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold shrink-0 transition">保存</button>
+          </div>
+
           <div class="grid grid-cols-5 gap-2">
             <select id="maimemo-scope" class="col-span-2 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="all">今日全部词</option>
@@ -481,6 +486,7 @@
       level: 'B1',
       apiKey: storage.get('vs_gemini_key', ''),
       maimemoToken: storage.get('vs_maimemo_token', ''),
+      maimemoProxy: storage.get('vs_maimemo_proxy', ''),
       maimemoNotepads: [],
       wordRoots: [],
       rootBook: 'mwvb',
@@ -955,7 +961,9 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
         }
       };
       if (body !== null) opts.body = JSON.stringify(body);
-      const res = await fetch(`https://open.maimemo.com/open/api/v1${endpoint}`, opts);
+      const proxyBase = (state.maimemoProxy || '').trim().replace(/\/+$/, '');
+      const baseUrl = proxyBase ? `${proxyBase}/open/api/v1` : 'https://open.maimemo.com/open/api/v1';
+      const res = await fetch(`${baseUrl}${endpoint}`, opts);
       if (res.status === 401 || res.status === 403) {
         throw new Error('Token 无效或已过期，请在墨墨 App 重新复制');
       }
@@ -1296,6 +1304,7 @@ Return ONLY valid JSON array of objects: [{"word": "...", "note": "..."}]`;
 
       el('vocab-textarea').value = state.words.join(', ');
       if (state.maimemoToken) el('maimemo-token-input').value = state.maimemoToken;
+      if (state.maimemoProxy) el('maimemo-proxy-input').value = state.maimemoProxy;
       el('history-badge').textContent = String(state.history.length);
       updateEngineLabel();
       renderWordChips();
@@ -1398,6 +1407,12 @@ Return ONLY valid JSON array of objects: [{"word": "...", "note": "..."}]`;
         state.maimemoToken = el('maimemo-token-input').value.trim();
         storage.set('vs_maimemo_token', state.maimemoToken);
         showToast(state.maimemoToken ? '墨墨 Token 已保存' : '已清空墨墨 Token');
+      });
+      el('btn-save-maimemo-proxy').addEventListener('click', () => {
+        state.maimemoProxy = el('maimemo-proxy-input').value.trim().replace(/\/+$/, '');
+        el('maimemo-proxy-input').value = state.maimemoProxy;
+        storage.set('vs_maimemo_proxy', state.maimemoProxy);
+        showToast(state.maimemoProxy ? '中转代理地址已保存' : '已恢复直连模式');
       });
       el('btn-maimemo-today').addEventListener('click', fetchMaiMemoTodayWords);
       el('btn-maimemo-notepads').addEventListener('click', fetchMaiMemoNotepads);
