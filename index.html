@@ -594,60 +594,52 @@
 
       const templates = {
         current_business: {
-          title: `Global Firms Rethink Strategy Amid AI Disruption`,
+          title: `Why Mid-Sized Firms Are Rethinking the AI Rush`,
           sentences: [
-            `As generative AI reshapes global industries, mid-sized enterprises are learning to ${w(0)} automation without losing their human edge.`,
-            `Executives note that efforts to ${w(1)} cross-border supply chains have become central to quarterly earnings calls.`,
-            `Nevertheless, reaching a boardroom ${w(2)} on capital allocation remains challenging when market forecasts shift weekly.`,
-            `Economists emphasize that only ${w(3)} business models will thrive as energy costs and trade policies fluctuate.`,
-            `To retain top talent, many firms are redesigning every financial ${w(4)} around long-term productivity rather than short-term hype.`,
-            ...(list.length > 5 ? list.slice(5).map((extra) =>
-              `Market observers also point to "${extra}" as a defining factor in this year's corporate restructuring.`
-            ) : [])
+            `Walk into any corporate boardroom this quarter and you'll hear the same question: how do we actually ${w(0)} new AI tools without blowing up our operating budget?`,
+            `Early adopters promised overnight miracles. Yet in practice, trying to ${w(1)} legacy workflows has proven far messier than software vendors admit.`,
+            `Part of the friction comes down to people—getting finance, legal, and regional sales teams to reach a ${w(2)} on which tasks to automate first is rarely straightforward.`,
+            `Still, companies that stay ${w(3)} through these growing pains are already seeing faster client response times, provided management pairs automation with the right ${w(4)} for staff retraining.`,
+            ...(list.length > 5 ? [`Meanwhile, analysts watching ${list.slice(5, 8).join(' and ')} warn that execution, not hype, will decide this year's winners.`] : [])
           ],
-          cn: `随着生成式人工智能重塑全球产业，中型企业正学着在不丧失人文优势的前提下利用自动化。高管们指出，精简跨境供应链的举措已成为季度财报电话会议的核心议题。然而，在市场预测每周都在变化的情况下，董事会要在资本配置上达成共识依然充满挑战。经济学家强调，随着能源成本和贸易政策波动，只有具备韧性的商业模式才能蓬勃发展。为了留住顶尖人才，许多公司正围绕长期生产力而非短期炒作来重新设计各项激励机制。（融合词：${joined}）`
+          cn: `走进本季度任何一家公司的董事会，你都会听到同一个问题：如何在不撑爆运营预算的前提下真正利用好新的 AI 工具？早期尝试者曾承诺一夜奇迹，但现实中，精简旧有工作流程远比软件厂商宣称的要棘手得多。部分阻力来自团队协作——让财务、法务和区域销售就“先自动化哪项任务”达成共识绝非易事。不过，挺过磨合期、保持韧性的公司已经看到客户响应速度的提升，前提是管理层将自动化与员工再培训激励结合起来。（融合词：${joined}）`
         },
         kaoyan_reading: {
-          title: `The Hidden Cost of Algorithmic Efficiency`,
+          title: `The Illusion of Frictionless Choice`,
           sentences: [
-            `Modern digital platforms present a striking ${w(0)}: the more personalized our information feeds become, the narrower our public debate grows.`,
-            `Sociologists have begun to ${w(1)} how automated recommendations quietly reshape consumer judgment and civic trust.`,
-            `While smart algorithms are now ${w(2)} in education and healthcare, critics warn against mistaking speed for genuine insight.`,
-            `Consequently, building a ${w(3)} knowledge ecosystem requires both technological literacy and independent critical thinking.`,
-            `Whether regulators can balance innovation with accountability remains an ${w(4)} question for the coming decade.`,
-            ...(list.length > 5 ? list.slice(5).map((extra) =>
-              `Furthermore, scholars argue that "${extra}" warrants closer examination in contemporary media studies.`
-            ) : [])
+            `Modern digital platforms present a curious ${w(0)}: the more options an app puts at our fingertips, the less decisive we seem to feel.`,
+            `Rather than celebrating endless variety, behavioral economists have begun to ${w(1)} how recommendation engines subtly steer our daily habits.`,
+            `Because predictive feeds are now ${w(2)}—shaping everything from news headlines to career advice—users rarely notice when convenience turns into quiet conformity.`,
+            `Can a ${w(3)} public sphere survive when algorithms reward outrage over nuance?`,
+            `That remains an ${w(4)} test for regulators and educators alike, one that demands sharper media literacy rather than blind optimism.`,
+            ...(list.length > 5 ? [`Even concepts like ${list.slice(5, 8).join(', ')} reflect this broader tension between efficiency and human agency.`] : [])
           ],
-          cn: `当代数字平台呈现出一种引人深思的悖论：信息流越是个性化，公共讨论反而越趋狭窄。社会学家已开始审视自动推荐如何悄然重塑消费者判断与公众信任。尽管智能算法如今在教育和医疗领域无处不在，批评者仍警告不要将速度误认为真正的洞察力。因此，构建可持续的知识生态既需要技术素养，也需要独立的批判性思维。监管机构能否在创新与问责之间取得平衡，仍是未来十年不可避免的问题。（融合词：${joined}）`
+          cn: `当代数字平台呈现出一种耐人寻味的悖论：应用软件把越多的选择送到我们指尖，我们似乎反而越难下定决心。行为经济学家不再一味赞美无限选择，而是开始审视推荐引擎如何悄然引导我们的日常习惯。由于预测信息流如今无处不在——从新闻头条到职业建议无所不包——用户很少察觉便利何时变成了无声的趋同。当算法奖励情绪宣泄而非理性辨析时，可持续的公共讨论空间还能存续吗？这对监管者和教育者而言仍是不可避免的考验。（融合词：${joined}）`
         },
         business_dialogue: {
-          title: `Q4 Strategy Sync: Navigating Market Shifts`,
+          title: `Client Renewal Call: Fixing the Q4 Bottleneck`,
           sentences: [
-            `Sarah: Thanks for joining early. Given this quarter's AI rollout, how can we ${w(0)} our existing client data more effectively?`,
-            `David: First, we need to ${w(1)} our onboarding workflow so regional teams aren't duplicating manual reports.`,
-            `Sarah: Good point. Do we have ${w(2)} from the product and legal leads on the new compliance timeline?`,
-            `David: Mostly yes, though we must keep our pricing tier ${w(3)} in case raw cloud costs spike next month.`,
-            `Sarah: Agreed. Let's also review the partner ${w(4)} structure before Friday's executive briefing.`,
-            ...(list.length > 5 ? list.slice(5).map((extra) =>
-              `David: Right—and I'll add a brief slide addressing "${extra}" for the Q&A session.`
-            ) : [])
+            `Claire: Mark, did you see the email from our Singapore account? They're threatening to delay renewal unless we cut onboarding time in half.`,
+            `Mark: Wait—seriously? We just signed off on their custom setup last Tuesday!`,
+            `Claire: I know, right? That's why we need to ${w(0)} our automation templates instead of building every report from scratch.`,
+            `Mark: Fair enough, though if we ${w(1)} the approval steps too aggressively, legal is going to push back on compliance.`,
+            `Claire: Let's bring Rachel from legal into tomorrow's stand-up so we can reach a ${w(2)} before replying to the client.`,
+            `Mark: Smart. Keep our pricing schedule ${w(3)} for now, and maybe offer a small renewal ${w(4)} if they commit to a two-year term.`,
+            ...(list.length > 5 ? [`Claire: Done. I'll also flag ${list.slice(5, 8).join(', ')} in the deck so leadership sees the full picture.`] : [])
           ],
-          cn: `萨拉：“感谢大家提前参会。结合本季度的 AI 落地计划，我们怎样才能更高效地利用现有客户数据？” 大卫：“首先我们需要精简客户接入流程，避免区域团队重复做手工报表。” 萨拉：“说得对。产品和法务负责人对新的合规时间表达成共识了吗？” 大卫：“基本一致，不过我们必须让定价层级保持弹性，以防下个月云算力成本飙升。” 萨拉：“同意。周五高管简报前，我们再一起复核一下合作伙伴激励方案。”（融合词：${joined}）`
+          cn: `克莱尔：“马克，你看到新加坡客户发来的邮件了吗？他们说除非把上线周期缩短一半，否则可能推迟续约。” 马克：“等等，真的假的？我们上周二才刚签完定制方案啊！” 克莱尔：“谁说不是呢。所以我才觉得必须利用好自动化模板，不能每次都从零做报表。” 马克：“有道理，不过如果把审批流程精简得太猛，法务那边肯定会卡合规。” 克莱尔：“那明天站会拉上法务的瑞秋，咱们先达成共识再回复客户。” 马克：“好主意。定价方案先保持弹性，如果他们肯签两年期，还可以给一点续约激励。”（融合词：${joined}）`
         },
         podcast: {
-          title: `Tech & Macro Weekly: What Matters Now`,
+          title: `Market Pulse: Supply Chains Under Pressure`,
           sentences: [
-            `Welcome back to Global Desk, where we unpack the biggest business and policy stories of the week.`,
-            `First up, major manufacturers are rushing to ${w(0)} green-tech subsidies across North America and Asia.`,
-            `Industry leaders say the push to ${w(1)} logistics is no longer optional as global shipping faces fresh bottlenecks.`,
-            `Still, investors remain divided, searching for ${w(2)} on whether central banks will hold interest rates steady.`,
-            `In times like these, ${w(3)} supply networks and clear strategic ${w(4)} separate market winners from the rest.`,
-            ...(list.length > 5 ? list.slice(5).map((extra) =>
-              `Keep an eye on "${extra}"—it's a term you'll hear repeatedly in financial headlines this month.`
-            ) : [])
+            `You're listening to Market Pulse, and if you've checked shipping rates lately, you already know this isn't a normal Tuesday.`,
+            `Across major ports, logistics directors are scrambling to ${w(0)} regional hubs as tariff deadlines approach.`,
+            `What's interesting isn't just the cost—it's how urgently mid-sized manufacturers are trying to ${w(1)} procurement before peak season hits.`,
+            `Of course, there's still no ${w(2)} among economists on whether consumer demand will hold steady into next spring.`,
+            `In a climate this unpredictable, building ${w(3)} supplier networks—backed by clear performance ${w(4)}—matters more than chasing the lowest bid.`,
+            ...(list.length > 5 ? [`And keep an eye on ${list.slice(5, 8).join(' and ')} in Friday's trade report.`] : [])
           ],
-          cn: `欢迎回到《全球观察站》，我们在这里拆解本周最重磅的商业与政策新闻。首先，大型制造商正加紧在北美和亚洲利用绿色科技补贴。行业领袖表示，随着全球航运面临新的瓶颈，精简物流流程已不再是可选项。不过投资者依然存在分歧，正试图就央行是否维持利率不变寻找共识。在这样的时期，富有韧性的供应网络和清晰的战略激励，正将市场赢家与平庸者区分开来。（融合词：${joined}）`
+          cn: `欢迎收听《市场脉搏》，如果你最近关注过海运价格，就会知道今天可不是个寻常的周二。随着关税截止日临近，各大港口的物流主管正抓紧利用区域枢纽。真正值得关注的不仅是成本，而是中型制造商在旺季到来前精简采购流程的迫切程度。当然，经济学家们对于消费需求能否撑到明年春天仍未达成共识。在如此多变的环境下，建立富有韧性的供应网络并辅以清晰的绩效激励，远比一味压低报价更重要。（融合词：${joined}）`
         }
       };
 
@@ -711,18 +703,22 @@
 
     async function generateAIStory(words, genre, level, apiKey, provider) {
       const genrePrompts = {
-        current_business: 'a current-affairs business commentary (The Economist / Financial Times style) grounded in recent real-world trends such as AI adoption, global supply chains, digital economy, or corporate strategy, tailored for Intermediate Business English (BEC B1-B2)',
-        kaoyan_reading: 'an analytical current-affairs opinion passage in the style of Chinese Postgraduate Entrance Exam English (考研英语一/二外刊精读), focusing on technology ethics, social trends, education, or economic shifts with clear logical transitions',
-        business_dialogue: 'a realistic American English workplace meeting dialogue between colleagues discussing a current business project, market shift, or client strategy at Intermediate Business English level',
-        podcast: 'an engaging American English current-affairs tech & business podcast monologue unpacking a timely industry trend'
+        current_business: 'a cohesive current-affairs business commentary (The Economist / Financial Times / BEC Reading style) about a concrete recent trend (AI adoption costs, supply-chain shifts, remote work, or consumer behavior)',
+        kaoyan_reading: 'a cohesive analytical opinion passage in the style of Chinese Postgraduate Entrance Exam English (考研英语一/二真题外刊风格), examining a real social, tech-ethics, or economic issue with nuanced argument and logical contrast',
+        business_dialogue: 'a realistic, connected 6-to-8-turn American English workplace dialogue between two colleagues ("Claire:" and "Mark:") resolving a concrete business dilemma (like BEC Listening Part 2/3—supplier delay, budget trade-off, or client pushback)',
+        podcast: 'an engaging, natural American English current-affairs business & tech podcast segment unpacking a timely real-world headline'
       };
-      const prompt = `Write ${genrePrompts[genre] || genrePrompts.current_business} in natural American English at CEFR ${level} level (5 to 7 sentences).
-You MUST naturally weave in ALL of these target vocabulary words: ${words.join(', ')}.
+      const prompt = `Write ${genrePrompts[genre] || genrePrompts.current_business} in natural American English at CEFR ${level} level.
+CRITICAL QUALITY RULES:
+1. Coherent flow: Every sentence/turn MUST logically respond to the previous one around ONE real-world situation—never write disconnected "vocabulary showcase" sentences.
+2. Natural variety: Vary sentence lengths and openings (mix short reactions like "Wait, seriously?" or rhetorical questions with complex clauses). NEVER repeat the same sentence pattern.
+3. Organic vocabulary: Weave in these target words naturally where they genuinely fit (some sentences may have 2 words, others 0): ${words.join(', ')}.
+${genre === 'business_dialogue' ? '4. Format EVERY item in "sentences" starting with "Claire: " or "Mark: " alternating naturally.' : ''}
 Return ONLY valid JSON with this exact schema (no markdown fences):
 {
   "title": "Concise Journalistic English Title",
-  "sentences": ["Sentence 1.", "Sentence 2."],
-  "cn": "Accurate, fluent Chinese translation followed by 1 brief sentence highlighting key Business/考研 expressions used."
+  "sentences": ["Sentence or turn 1.", "Sentence or turn 2."],
+  "cn": "Fluent Chinese translation followed by 1 brief tip on key Business/考研 expressions used."
 }`;
 
       const text = await callAIText(prompt, apiKey, provider);
@@ -855,14 +851,45 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
       renderStory();
       updatePlayIcon();
 
-      const text = story.sentences[idx];
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'en-US';
-      utter.rate = state.rate;
-      const v = getChosenVoice();
-      if (v) utter.voice = v;
+      const rawText = story.sentences[idx];
+      const speakerMatch = rawText.match(/^([A-Za-z][A-Za-z0-9\s]{0,16}):\s*(.+)$/);
+      const speakerName = speakerMatch ? speakerMatch[1].trim() : '';
+      const spokenText = speakerMatch ? speakerMatch[2].trim() : rawText;
 
-      el('audio-status-text').textContent = `正在朗读第 ${idx + 1} 句 (${state.rate}x 美式发音)...`;
+      const utter = new SpeechSynthesisUtterance(spokenText);
+      utter.lang = 'en-US';
+
+      if (speakerName) {
+        // Assign distinct voices & pitches for dialogue speakers (1st speaker = female tone, 2nd = male tone)
+        const speakers = [];
+        for (const line of story.sentences) {
+          const m = line.match(/^([A-Za-z][A-Za-z0-9\s]{0,16}):/);
+          if (m && !speakers.includes(m[1].trim())) speakers.push(m[1].trim());
+        }
+        const spIdx = Math.max(0, speakers.indexOf(speakerName)) % 2;
+        const femaleVoice = state.voices.find(v => /aria|jenny|samantha|ava|michelle|victoria|emma|sara|female/i.test(v.name));
+        const maleVoice = state.voices.find(v => /guy|alex|daniel|christopher|eric|andrew|brian|ryan|roger|male/i.test(v.name));
+
+        if (spIdx === 0) {
+          if (femaleVoice) utter.voice = femaleVoice;
+          else if (getChosenVoice()) utter.voice = getChosenVoice();
+          utter.pitch = femaleVoice && maleVoice && femaleVoice !== maleVoice ? 1.03 : 1.14;
+          utter.rate = state.rate;
+          el('audio-status-text').textContent = `正在朗读第 ${idx + 1} 句 (${speakerName} · 女声 · ${state.rate}x)...`;
+        } else {
+          if (maleVoice && maleVoice !== femaleVoice) utter.voice = maleVoice;
+          else if (state.voices.length > 1) utter.voice = state.voices.find(v => v !== (femaleVoice || getChosenVoice())) || getChosenVoice();
+          else if (getChosenVoice()) utter.voice = getChosenVoice();
+          utter.pitch = femaleVoice && maleVoice && femaleVoice !== maleVoice ? 0.95 : 0.84;
+          utter.rate = Math.max(0.7, state.rate * 0.97);
+          el('audio-status-text').textContent = `正在朗读第 ${idx + 1} 句 (${speakerName} · 男声 · ${state.rate}x)...`;
+        }
+      } else {
+        const v = getChosenVoice();
+        if (v) utter.voice = v;
+        utter.rate = state.rate;
+        el('audio-status-text').textContent = `正在朗读第 ${idx + 1} 句 (${state.rate}x 美式发音)...`;
+      }
 
       utter.onend = () => {
         if (!state.isPlaying) return;
