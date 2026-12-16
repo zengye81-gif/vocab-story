@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
@@ -317,6 +316,7 @@
           <div class="flex items-center gap-1 bg-slate-200/70 p-1 rounded-xl text-xs font-medium">
             <button type="button" data-view-tab="read" class="view-tab-btn px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm transition">阅读与精听</button>
             <button type="button" data-view-tab="quiz" class="view-tab-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">听写填空巩固</button>
+            <button type="button" data-view-tab="roots" class="view-tab-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">词根助记</button>
           </div>
 
           <div class="flex items-center gap-2">
@@ -367,6 +367,32 @@
             <!-- Quiz rendered here -->
           </div>
           <div id="quiz-score-banner" class="hidden rounded-xl p-3 text-sm font-medium"></div>
+        </div>
+
+        <!-- View 3: Word Roots & Sync to MaiMemo Notes -->
+        <div id="panel-view-roots" class="hidden p-5 sm:p-7 space-y-4">
+          <div class="flex flex-col gap-3 bg-amber-50/70 border border-amber-200 rounded-xl p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs text-amber-950 leading-relaxed">
+                <strong>词根词缀助记：</strong>按指定词根书体系拆解单词（可编辑），并一键写入<strong>墨墨「词根」助记</strong>。
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="btn-generate-roots" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">生成词根拆解</button>
+                <button id="btn-sync-all-roots" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">全部写入墨墨</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-amber-200/70">
+              <label for="select-root-book" class="text-xs font-semibold text-amber-900">词根体系优先：</label>
+              <select id="select-root-book" class="flex-1 min-w-[200px] rounded-lg border border-amber-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="mwvb">《Merriam-Webster's Vocabulary Builder》优先</option>
+                <option value="general">通用拉丁/希腊词根词缀</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="roots-list" class="space-y-3">
+            <!-- Root cards rendered here -->
+          </div>
         </div>
       </div>
 
@@ -456,6 +482,8 @@
       apiKey: storage.get('vs_gemini_key', ''),
       maimemoToken: storage.get('vs_maimemo_token', ''),
       maimemoNotepads: [],
+      wordRoots: [],
+      rootBook: 'mwvb',
       history: storage.get('vs_history', []),
       currentStory: null,
       blindMode: false,
@@ -500,6 +528,8 @@
     }
 
     function renderWordChips() {
+      state.wordRoots = state.words.map(w => ({ word: w, note: analyzeOfflineRoot(w), status: '' }));
+      if (state.viewTab === 'roots') renderRoots();
       const container = el('word-chips');
       el('word-count-pill').textContent = `${state.words.length} 个单词`;
       if (state.words.length === 0) {
@@ -1010,6 +1040,253 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
       }
     }
 
+
+    const PREFIX_MAP = [
+      ['pro', '向前 / 提前'], ['re', '回 / 再次'], ['pre', '在…之前'], ['un', '不 / 相反'],
+      ['in', '向内 / 不'], ['im', '向内 / 不'], ['ex', '向外 / 离开'], ['con', '共同 / 一起'],
+      ['com', '共同 / 一起'], ['sub', '在下面'], ['inter', '在…之间'], ['trans', '跨越 / 转移'],
+      ['auto', '自动 / 自己'], ['multi', '多'], ['over', '过度 / 在上'], ['under', '在…之下'],
+      ['spont', '自发'], ['ubi', '到处'], ['prior', '优先 / 在前']
+    ];
+    const SUFFIX_MAP = [
+      ['ation', '名词后缀（行为/状态）'], ['tion', '名词后缀'], ['ment', '名词后缀（结果/工具）'],
+      ['able', '形容词后缀（可…的）'], ['ible', '形容词后缀（可…的）'], ['ious', '形容词后缀（…的）'],
+      ['ous', '形容词后缀'], ['ive', '形容词后缀（有…倾向）'], ['ize', '动词后缀（使…化）'],
+      ['ate', '动词/形容词后缀'], ['ent', '形容词/名词后缀'], ['ly', '副词后缀'], ['ness', '名词后缀（性质）']
+    ];
+    const ROOT_DICT = {
+      resilient: '【词根】re-(回) + sil/sal(跳) + -ient(形容词) → 弹回来的 → 有弹性的、能迅速恢复的',
+      procrastinate: '【词根】pro-(向前) + crastin(明天，来自 cras) + -ate(动词) → 一直推到明天 → 拖延',
+      momentum: '【词根】mo/mov(移动) + -mentum(名词) → 推动移动的力量 → 动量、势头',
+      cherish: '【词根】cher/car(爱、珍贵，同 care) + -ish(动词) → 视为珍宝般对待 → 珍惜',
+      spontaneous: '【词根】spont(自愿、自发) + -aneous(形容词) → 出于自愿的 → 自发的、随性的',
+      leverage: '【词根】lev(轻、举起) + -er + -age → 像杠杆一样撬起重物 → 利用、杠杆作用',
+      streamline: '【构词】stream(水流) + line(线条) → 流线型 → 精简、使流程顺畅',
+      consensus: '【词根】con-(共同) + sens(感觉、想法) + -us → 共同的想法 → 共识',
+      prioritize: '【词根】prior(在前的、优先的) + -it + -ize(使) → 排在前面 → 优先处理',
+      breakthrough: '【构词】break(打破) + through(穿过) → 冲破阻碍 → 重大突破',
+      algorithm: '【词源】源自阿拉伯数学家 al-Khwarizmi 的拉丁化名 → 计算规则 → 算法',
+      ubiquitous: '【词根】ubique(到处) + -itous(形容词) → 到处都在的 → 无处不在的',
+      iterate: '【词根】iter(再、重复) + -ate(动词) → 反复做 → 迭代、重复',
+      scalable: '【词根】scal(阶梯、攀登，扩展规模) + -able(可…的) → 可扩展的',
+      paradigm: '【词根】para-(在旁) + deigm(展示) → 放在旁边作示范 → 范式、典范'
+    };
+
+
+    const MWVB_CORE_ROOTS = [
+      ['bene', 'BENE (good/well，好) · 同根: benefit, benevolent, benign'],
+      ['bon', 'BON (good，好) · 同根: bonus, bonanza'],
+      ['mal', 'MAL (bad/evil，坏) · 同根: malign, malice, dismal'],
+      ['sequ', 'SEQU/SECUT (follow，跟随) · 同根: sequence, sequel, consecutive'],
+      ['secut', 'SEQU/SECUT (follow，跟随) · 同根: consecutive, persecute'],
+      ['cred', 'CRED (believe/trust，相信) · 同根: credible, creed, incredulous'],
+      ['bell', 'BELL (war，战争) · 同根: belligerent, rebellion, antebellum'],
+      ['duc', 'DUC/DUCT (lead，引导) · 同根: conduct, induce, deduce'],
+      ['duct', 'DUC/DUCT (lead，引导) · 同根: conduct, productive, aqueduct'],
+      ['spect', 'SPECT (look/see，看) · 同根: inspect, perspective, circumspect'],
+      ['scrib', 'SCRIB/SCRIPT (write，写) · 同根: describe, prescribe, scribble'],
+      ['script', 'SCRIB/SCRIPT (write，写) · 同根: manuscript, postscript, transcript'],
+      ['tract', 'TRACT (pull/drag，拉) · 同根: attract, extract, intractable'],
+      ['vert', 'VERT/VERS (turn，转) · 同根: convert, divert, extrovert'],
+      ['vers', 'VERT/VERS (turn，转) · 同根: reverse, versatile, controversy'],
+      ['dict', 'DICT (say/speak，说) · 同根: predict, dictate, contradict'],
+      ['mit', 'MIT/MISS (send，送/派) · 同根: transmit, omit, intermittent'],
+      ['miss', 'MIT/MISS (send，送/派) · 同根: mission, dismiss, emissary'],
+      ['port', 'PORT (carry，搬运) · 同根: portable, import, deport'],
+      ['fer', 'FER (bear/carry，带来/承受) · 同根: transfer, confer, defer'],
+      ['pend', 'PEND/PENS (hang/weigh，悬挂/称量) · 同根: suspend, depend, impending'],
+      ['voc', 'VOC/VOK (voice/call，声音/召唤) · 同根: vocal, advocate, provoke'],
+      ['aud', 'AUD (hear，听) · 同根: audible, audience, auditorium'],
+      ['vid', 'VID/VIS (see，看) · 同根: evident, video, provide'],
+      ['vis', 'VID/VIS (see，看) · 同根: visible, vision, supervise'],
+      ['path', 'PATH (feeling/disease，情感/痛苦) · 同根: empathy, sympathy, apathy'],
+      ['chron', 'CHRON (time，时间) · 同根: chronic, synchronize, chronology'],
+      ['graph', 'GRAPH (write/draw，写/画) · 同根: biography, graphic, autograph'],
+      ['morph', 'MORPH (shape/form，形状) · 同根: metamorphosis, amorphous'],
+      ['phil', 'PHIL (love，爱) · 同根: philosophy, philanthropy'],
+      ['ced', 'CED/CESS (go/yield，走/让步) · 同根: precede, recede, concede'],
+      ['cess', 'CED/CESS (go/yield，走/让步) · 同根: access, incessant, process'],
+      ['fid', 'FID (faith/trust，信任) · 同根: confident, fidelity, diffident'],
+      ['flect', 'FLECT/FLEX (bend，弯曲) · 同根: reflect, deflect, flexible'],
+      ['flu', 'FLU (flow，流动) · 同根: fluent, influence, fluctuate'],
+      ['fract', 'FRACT/FRAG (break，打碎) · 同根: fracture, fragile, fraction'],
+      ['gen', 'GEN (birth/race/kind，出生/种类) · 同根: generate, generic, indigenous'],
+      ['grad', 'GRAD/GRESS (step/walk，走/步) · 同根: gradual, degrade'],
+      ['gress', 'GRAD/GRESS (step/walk，走/步) · 同根: progress, aggressive, digress'],
+      ['grat', 'GRAT (pleasing/thankful，感激/愉悦) · 同根: grateful, gratify, ingrate'],
+      ['greg', 'GREG (flock/herd，群) · 同根: gregarious, congregate, segregate'],
+      ['ject', 'JECT (throw，投掷) · 同根: project, reject, conjecture'],
+      ['loqu', 'LOQU/LOCUT (speak，说) · 同根: eloquent, loquacious, soliloquy'],
+      ['luc', 'LUC/LUM (light，光) · 同根: lucid, elucidate, translucent'],
+      ['magn', 'MAGN (great，大) · 同根: magnify, magnificent, magnanimous'],
+      ['mort', 'MORT (death，死) · 同根: mortal, immortal, mortify'],
+      ['mut', 'MUT (change，改变) · 同根: mutate, immutable, commute'],
+      ['nov', 'NOV (new，新) · 同根: novel, innovate, novice'],
+      ['omni', 'OMNI (all，全部) · 同根: omnipotent, omniscient, omnipresent'],
+      ['pac', 'PAC (peace，和平) · 同根: pacify, pact, pacifist'],
+      ['pel', 'PEL/PULS (drive/push，推动) · 同根: compel, repel, propel'],
+      ['puls', 'PEL/PULS (drive/push，推动) · 同根: impulse, repulsive, compulsive'],
+      ['plac', 'PLAC (please/calm，取悦/安抚) · 同根: placate, placid, complacent'],
+      ['rupt', 'RUPT (break，破裂) · 同根: disrupt, erupt, bankrupt'],
+      ['sci', 'SCI (know，知道) · 同根: science, conscious, omniscient'],
+      ['sens', 'SENS/SENT (feel，感觉) · 同根: consensus, sensitive,resent'],
+      ['solv', 'SOLV/SOLUT (loosen，松开/解决) · 同根: resolve, dissolve, absolve'],
+      ['spir', 'SPIR (breathe，呼吸) · 同根: inspire, expire, conspire'],
+      ['struct', 'STRUCT (build，建造) · 同根: construct, obstruct, infrastructure'],
+      ['tact', 'TACT/TANG (touch，接触) · 同根: intact, tactile, tangible'],
+      ['tain', 'TAIN/TEN (hold，握住/保持) · 同根: maintain, retain, tenacious'],
+      ['tempor', 'TEMPOR (time，时间) · 同根: temporary, contemporary, extemporaneous'],
+      ['tort', 'TORT (twist，扭曲) · 同根: distort, extort, tortuous'],
+      ['ven', 'VEN/VENT (come，来) · 同根: convene, intervene, advent'],
+      ['viv', 'VIV/VIT (live，生命) · 同根: vivid, revive, vital'],
+      ['volv', 'VOLV/VOLUT (roll，滚动) · 同根: evolve, revolve, convoluted'],
+      ['lev', 'LEV (light/rise，轻/举起) · 同根: elevate, alleviate, leverage'],
+      ['cras', 'CRASTIN (tomorrow，明天) · 同根: procrastinate'],
+      ['spont', 'SPONT (of one’s own free will，自发) · 同根: spontaneous'],
+      ['prior', 'PRIOR (former/first，在前的) · 同根: prioritize, priority'],
+      ['iter', 'ITER (again，再/重复) · 同根: iterate, reiterate'],
+      ['ubiq', 'UBIQUE (everywhere，到处) · 同根: ubiquitous'],
+      ['scal', 'SCAL (ladder/climb，阶梯/扩展) · 同根: scalable, escalate']
+    ];
+
+    function analyzeOfflineRoot(word) {
+      const lower = word.toLowerCase();
+      if (ROOT_DICT[lower]) {
+        return state.rootBook === 'mwvb' ? `[MW词根] ${ROOT_DICT[lower]}` : ROOT_DICT[lower];
+      }
+      if (state.rootBook === 'mwvb') {
+        for (const [rootKey, desc] of MWVB_CORE_ROOTS) {
+          if (lower.includes(rootKey)) {
+            return `[MW词根] ${desc}`;
+          }
+        }
+      }
+      const parts = [];
+      let stem = lower;
+      for (const [p, meaning] of PREFIX_MAP) {
+        if (stem.startsWith(p) && stem.length > p.length + 2) {
+          parts.push(`${p}-(${meaning})`);
+          stem = stem.slice(p.length);
+          break;
+        }
+      }
+      let sufPart = '';
+      for (const [suf, meaning] of SUFFIX_MAP) {
+        if (stem.endsWith(suf) && stem.length > suf.length + 2) {
+          sufPart = `-${suf}(${meaning})`;
+          stem = stem.slice(0, -suf.length);
+          break;
+        }
+      }
+      if (parts.length || sufPart) {
+        const mid = stem ? `${stem}(词干)` : '';
+        return `【拆解】${[...parts, mid, sufPart].filter(Boolean).join(' + ')} → 结合语境加深记忆`;
+      }
+      return `【助记】重点关注 "${word}" 的拼写与发音节奏，建议结合短文语境记忆`;
+    }
+
+    async function handleGenerateRoots() {
+      if (!state.words.length) {
+        showToast('请先导入或输入至少 1 个单词');
+        return;
+      }
+      const btn = el('btn-generate-roots');
+      btn.disabled = true;
+      btn.textContent = '正在生成...';
+
+      try {
+        if (state.apiKey) {
+          const bookInstruction = state.rootBook === 'mwvb'
+            ? `Prioritize the Greek/Latin root system from "Merriam-Webster's Vocabulary Builder" (e.g., BENE = good, SEQU = follow, CRED = believe). Start each note with "[MW词根] " and include the root + meaning + 1-2 related words from the same root.`
+            : `Provide a concise Chinese root/affix breakdown and memory logic.`;
+          const prompt = `For each English word in [${state.words.join(', ')}], ${bookInstruction} Keep each note under 55 Chinese characters.
+Return ONLY valid JSON array of objects: [{"word": "...", "note": "..."}]`;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: 'application/json' }
+            })
+          });
+          if (!res.ok) throw new Error(`AI 请求失败 (${res.status})`);
+          const data = await res.json();
+          const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
+          const arr = JSON.parse(txt);
+          state.wordRoots = state.words.map(w => {
+            const match = Array.isArray(arr) ? arr.find(x => String(x.word).toLowerCase() === w.toLowerCase()) : null;
+            return { word: w, note: match?.note || analyzeOfflineRoot(w), status: '' };
+          });
+        } else {
+          state.wordRoots = state.words.map(w => ({ word: w, note: analyzeOfflineRoot(w), status: '' }));
+        }
+        renderRoots();
+        showToast('词根拆解已生成！可编辑后写入墨墨');
+      } catch (err) {
+        state.wordRoots = state.words.map(w => ({ word: w, note: analyzeOfflineRoot(w), status: '' }));
+        renderRoots();
+        showToast(`已切换离线词根拆解 (${err.message})`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '生成词根拆解';
+      }
+    }
+
+    function renderRoots() {
+      const container = el('roots-list');
+      if (!state.wordRoots.length) {
+        state.wordRoots = state.words.map(w => ({ word: w, note: analyzeOfflineRoot(w), status: '' }));
+      }
+      if (!state.wordRoots.length) {
+        container.innerHTML = '<p class="text-sm text-slate-400 text-center py-6">暂无单词，请先在左侧导入单词。</p>';
+        return;
+      }
+      container.innerHTML = state.wordRoots.map((item, idx) => `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button type="button" class="text-sm font-bold text-indigo-700 hover:underline root-speak-btn" data-word="${escapeHtml(item.word)}">${escapeHtml(item.word)}</button>
+              ${item.status ? `<span class="text-xs px-2 py-0.5 rounded-full ${item.status.startsWith('✅') ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">${escapeHtml(item.status)}</span>` : ''}
+            </div>
+            <button type="button" data-sync-root="${idx}" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-emerald-400 hover:text-emerald-700 text-xs font-semibold text-slate-700 transition">写入墨墨助记</button>
+          </div>
+          <textarea data-root-input="${idx}" rows="2" class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">${escapeHtml(item.note)}</textarea>
+        </div>
+      `).join('');
+    }
+
+    async function syncSingleRootToMaiMemo(idx) {
+      const item = state.wordRoots[idx];
+      if (!item) return;
+      item.status = '写入中...';
+      renderRoots();
+
+      try {
+        // 1. Resolve voc_id by spelling
+        const vocRes = await maimemoFetch(`/vocabulary?spelling=${encodeURIComponent(item.word)}`, 'GET');
+        const vocId = vocRes?.data?.voc?.id || vocRes?.voc?.id || vocRes?.data?.id || vocRes?.id;
+        if (!vocId) throw new Error('墨墨词库未找到该词');
+
+        // 2. Create note (try /memo/notes, fallback to /notes)
+        const body = { note: { voc_id: vocId, note_type: '词根', note: item.note } };
+        try {
+          await maimemoFetch('/memo/notes', 'POST', body);
+        } catch (e) {
+          if (String(e.message).includes('404')) {
+            await maimemoFetch('/notes', 'POST', body);
+          } else {
+            throw e;
+          }
+        }
+        item.status = '✅ 已写入墨墨';
+      } catch (err) {
+        item.status = err instanceof TypeError
+          ? '❌ 浏览器跨域拦截'
+          : `❌ ${err.message}`;
+      }
+      renderRoots();
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
       if ('speechSynthesis' in window) {
@@ -1149,6 +1426,31 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
         showToast(`已从云词本导入 ${parsed.length} 个单词`);
       });
 
+
+      el('select-root-book').addEventListener('change', (e) => {
+        state.rootBook = e.target.value;
+        handleGenerateRoots();
+      });
+      el('btn-generate-roots').addEventListener('click', handleGenerateRoots);
+      el('btn-sync-all-roots').addEventListener('click', async () => {
+        if (!state.wordRoots.length) renderRoots();
+        for (let i = 0; i < state.wordRoots.length; i++) {
+          await syncSingleRootToMaiMemo(i);
+        }
+      });
+      el('roots-list').addEventListener('input', (e) => {
+        const inp = e.target.closest('[data-root-input]');
+        if (inp && state.wordRoots[Number(inp.dataset.rootInput)]) {
+          state.wordRoots[Number(inp.dataset.rootInput)].note = inp.value;
+        }
+      });
+      el('roots-list').addEventListener('click', (e) => {
+        const spk = e.target.closest('.root-speak-btn');
+        if (spk) { speakSingleWord(spk.dataset.word); return; }
+        const btn = e.target.closest('[data-sync-root]');
+        if (btn) syncSingleRootToMaiMemo(Number(btn.dataset.syncRoot));
+      });
+
       el('btn-generate').addEventListener('click', handleGenerate);
 
       el('voice-select').addEventListener('change', (e) => state.selectedVoiceURI = e.target.value);
@@ -1216,6 +1518,8 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
           btn.classList.remove('text-slate-600');
           el('panel-view-read').classList.toggle('hidden', tab !== 'read');
           el('panel-view-quiz').classList.toggle('hidden', tab !== 'quiz');
+          el('panel-view-roots').classList.toggle('hidden', tab !== 'roots');
+          if (tab === 'roots') renderRoots();
         });
       });
 
