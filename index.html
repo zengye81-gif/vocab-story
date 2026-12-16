@@ -1005,30 +1005,42 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
 
       try {
         const data = await maimemoFetch(endpoint, 'POST', payload);
-        let items = Array.isArray(data?.data) ? data.data
-          : Array.isArray(data?.items) ? data.items
-          : Array.isArray(data?.records) ? data.records
-          : Array.isArray(data?.data?.records) ? data.data.records
-          : Array.isArray(data?.data?.items) ? data.data.items
-          : (Array.isArray(data) ? data : []);
+        const extractArray = (obj) => {
+          if (Array.isArray(obj)) return obj;
+          if (!obj || typeof obj !== 'object') return [];
+          for (const k of ['items', 'records', 'list', 'result', 'vocs', 'vocabularies', 'data']) {
+            if (Array.isArray(obj[k])) return obj[k];
+          }
+          for (const v of Object.values(obj)) {
+            if (Array.isArray(v)) return v;
+            if (v && typeof v === 'object') {
+              const nested = extractArray(v);
+              if (nested.length) return nested;
+            }
+          }
+          return [];
+        };
+
+        let items = extractArray(data?.data ?? data);
         if (scope === 'forget') {
-          items = items.filter(it => it.first_response === 'FORGET' || it.forget_count > 0);
+          items = items.filter(it => it && (it.first_response === 'FORGET' || it.forget_count > 0));
         }
-        let spellings = items.map(it => it.spelling || it.word || it.voc?.spelling).filter(Boolean);
+        let spellings = items.map(it => typeof it === 'string' ? (/^[a-zA-Z'-]+$/.test(it) ? it : '') : (it?.spelling || it?.word || it?.voc?.spelling)).filter(Boolean);
 
         // If items only have voc_id without spelling, resolve via /vocabulary/query
         if (!spellings.length && items.length) {
-          const ids = items.map(it => it.voc_id || it.id).filter(Boolean).slice(0, 30);
+          const ids = items.map(it => it?.voc_id || it?.vocId || it?.vocabulary_id || it?.id).filter(Boolean).slice(0, 30);
           if (ids.length) {
             const vData = await maimemoFetch('/vocabulary/query', 'POST', { ids });
-            const vList = Array.isArray(vData?.data?.vocs) ? vData.data.vocs : Array.isArray(vData?.vocs) ? vData.vocs : Array.isArray(vData?.data?.vocabularies) ? vData.data.vocabularies : Array.isArray(vData?.data) ? vData.data : (Array.isArray(vData) ? vData : []);
-            spellings = vList.map(v => v.spelling || v.word).filter(Boolean);
+            const vList = extractArray(vData?.data ?? vData);
+            spellings = vList.map(v => v?.spelling || v?.word || v?.voc?.spelling).filter(Boolean);
           }
         }
 
         const parsed = parseWords(spellings.join(', '));
         if (!parsed.length) {
-          statusEl.textContent = '今日该分类下暂无同步单词（请确认墨墨 App 已开启自动同步）。';
+          const keys = Object.keys((data && typeof data.data === 'object' && data.data) ? data.data : (data || {}));
+          statusEl.textContent = `未读取到单词（返回结构: ${keys.join(', ') || '空'}，条目数: ${items.length}）。可切换「历史已学词」或确认墨墨 App 已开启自动同步。`;
           return;
         }
         state.words = parsed;
