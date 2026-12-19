@@ -1159,6 +1159,21 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
         let data = await maimemoFetch(endpoint, 'POST', payload);
         let rawItems = extractArray(data?.data ?? data);
 
+        // MaiMemo beta query_study_records sometimes returns {records:[],count:0} without next_study_date bounds; retry once with wide range
+        if (isHistoryQuery && rawItems.length === 0) {
+          try {
+            const fallbackBody = scope === 'sticking'
+              ? { tags: 'STICKING', limit: 100, next_study_date: { start: '2020-01-01T00:00:00+08:00', end: '2035-12-31T23:59:59+08:00' } }
+              : { limit: 1000, next_study_date: { start: '2020-01-01T00:00:00+08:00', end: '2035-12-31T23:59:59+08:00' } };
+            const retryData = await maimemoFetch(endpoint, 'POST', fallbackBody);
+            const retryItems = extractArray(retryData?.data ?? retryData);
+            if (retryItems.length) {
+              data = retryData;
+              rawItems = retryItems;
+            }
+          } catch {}
+        }
+
         // If querying yesterday/month and first page is full (1000), paginate via sliding next_study_date (max 3 pages)
         if ((scope === 'yesterday' || scope === 'month') && rawItems.length >= 1000) {
           let allItems = [...rawItems];
@@ -1206,13 +1221,47 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
           }
         }
 
-        const parsed = parseWords(spellings.join(', '));
+        let parsed = parseWords(spellings.join(', '));
+        const dailyLog = storage.get('vs_daily_archive', {});
+        const todayStr = toBeijingDateStr(nowMs);
+
+        // Save daily snapshot whenever today's words are pulled successfully
+        if (parsed.length && ['all', 'new', 'forget'].includes(scope)) {
+          const prevSet = new Set(Array.isArray(dailyLog[todayStr]) ? dailyLog[todayStr] : []);
+          parsed.forEach(w => prevSet.add(w));
+          dailyLog[todayStr] = Array.from(prevSet).slice(0, 100);
+          // Keep last 45 days only
+          const sortedDates = Object.keys(dailyLog).sort().slice(-45);
+          const trimmed = {};
+          sortedDates.forEach(d => trimmed[d] = dailyLog[d]);
+          storage.set('vs_daily_archive', trimmed);
+        }
+
+        // Fallback to local daily archive if MaiMemo's beta query_study_records returns empty
+        let fromLocalArchive = false;
+        if (!parsed.length && scope === 'yesterday' && Array.isArray(dailyLog[yestStr]) && dailyLog[yestStr].length) {
+          parsed = dailyLog[yestStr];
+          fromLocalArchive = true;
+        } else if (!parsed.length && scope === 'month') {
+          const merged = [];
+          const seen = new Set();
+          Object.keys(dailyLog).sort().reverse().forEach(d => {
+            (dailyLog[d] || []).forEach(w => {
+              const lw = w.toLowerCase();
+              if (!seen.has(lw)) { seen.add(lw); merged.push(w); }
+            });
+          });
+          if (merged.length) { parsed = merged.slice(0, 100); fromLocalArchive = true; }
+        }
+
         if (!parsed.length) {
           if (scope === 'yesterday' && rawItems.length > 0) {
             const sample = rawItems[0] || {};
             const sampleKeys = Object.keys(sample).slice(0, 8).join(', ');
             const sampleDate = toBeijingDateStr(getRecordDateVal(sample)) || String(getRecordDateVal(sample) || '无');
             statusEl.textContent = `未匹配到昨日(${yestStr})单词：墨墨共返回 ${rawItems.length} 条记录（首条字段: ${sampleKeys}，日期示例: ${sampleDate}）。把这行发我可立即对齐！`;
+          } else if (isHistoryQuery && rawItems.length === 0) {
+            statusEl.textContent = `墨墨官方历史记录接口(beta)当前返回空 {records:[], count:0}。请先每天拉取一次「今日学习词」，网页会自动帮你本地存档昨日/近30天词单；也可直接用「读取我的墨墨云词本」。`;
           } else {
             const keys = Object.keys((data && typeof data.data === 'object' && data.data) ? data.data : (data || {}));
             statusEl.textContent = `未读取到单词（返回结构: ${keys.join(', ') || '空'}，条目数: ${rawItems.length}）。可切换「近30天已学」或确认墨墨 App 已开启自动同步。`;
@@ -1224,8 +1273,10 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
         renderWordChips();
         statusEl.classList.remove('text-slate-500');
         statusEl.classList.add('text-emerald-700');
-        statusEl.textContent = `已从墨墨同步 ${parsed.length} 个单词！点击下方「生成专属文章」即可开始听力复习。`;
-        showToast(`成功同步 ${parsed.length} 个墨墨今日单词`);
+        statusEl.textContent = fromLocalArchive
+          ? `墨墨历史接口返回空，已自动从本地每日存档载入 ${parsed.length} 个单词！`
+          : `已从墨墨同步 ${parsed.length} 个单词！点击下方「生成专属文章」即可开始听力复习。`;
+        showToast(fromLocalArchive ? `已从本地存档载入 ${parsed.length} 个单词` : `成功同步 ${parsed.length} 个墨墨单词`);
       } catch (err) {
         statusEl.classList.remove('text-slate-500');
         statusEl.classList.add('text-rose-600');
