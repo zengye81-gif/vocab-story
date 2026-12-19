@@ -1107,12 +1107,39 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
       const scope = el('maimemo-scope').value;
       const isHistoryQuery = ['yesterday', 'month', 'sticking'].includes(scope);
       const endpoint = isHistoryQuery ? '/study/query_study_records' : '/study/get_today_items';
+      const toBeijingDateStr = (val) => {
+        if (val === null || val === undefined || val === '') return '';
+        let ms;
+        if (typeof val === 'number') {
+          ms = val < 1e12 ? val * 1000 : val;
+        } else {
+          const sVal = String(val).trim();
+          if (/^\d{4}-\d{2}-\d{2}$/.test(sVal)) return sVal;
+          if (/^\d{10,13}$/.test(sVal)) {
+            const num = Number(sVal);
+            ms = num < 1e12 ? num * 1000 : num;
+          } else {
+            ms = Date.parse(sVal);
+          }
+        }
+        if (!Number.isFinite(ms)) return '';
+        return new Date(ms + 8 * 3600 * 1000).toISOString().slice(0, 10);
+      };
+      const getRecordDateVal = (it) => (
+        it?.last_study_date ?? it?.last_study_time ?? it?.study_date ??
+        it?.last_review_date ?? it?.review_date ?? it?.updated_at ??
+        it?.modified_at ?? it?.created_at ?? ''
+      );
+
+      const nowMs = Date.now();
+      const yestStr = toBeijingDateStr(nowMs - 86400 * 1000);
+      const monthCutoffMs = nowMs - 30 * 86400 * 1000;
+
       const payload = isHistoryQuery
-        ? (scope === 'sticking' ? { tags: 'STICKING', limit: 100 } : { limit: 500 })
+        ? (scope === 'sticking' ? { tags: 'STICKING', limit: 100 } : { limit: 1000 })
         : (scope === 'new' ? { is_new: true } : scope === 'forget' ? { is_finished: true } : {});
 
       try {
-        const data = await maimemoFetch(endpoint, 'POST', payload);
         const extractArray = (obj) => {
           if (Array.isArray(obj)) return obj;
           if (!obj || typeof obj !== 'object') return [];
@@ -1129,20 +1156,41 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
           return [];
         };
 
-        let items = extractArray(data?.data ?? data);
+        let data = await maimemoFetch(endpoint, 'POST', payload);
+        let rawItems = extractArray(data?.data ?? data);
+
+        // If querying yesterday/month and first page is full (1000), paginate via sliding next_study_date (max 3 pages)
+        if ((scope === 'yesterday' || scope === 'month') && rawItems.length >= 1000) {
+          let allItems = [...rawItems];
+          let cursor = rawItems[rawItems.length - 1]?.next_study_date;
+          for (let page = 0; page < 2 && cursor; page++) {
+            try {
+              const nextData = await maimemoFetch(endpoint, 'POST', { limit: 1000, next_study_date: { start: cursor } });
+              const nextBatch = extractArray(nextData?.data ?? nextData);
+              if (!nextBatch.length) break;
+              allItems = allItems.concat(nextBatch);
+              const nextCursor = nextBatch[nextBatch.length - 1]?.next_study_date;
+              if (!nextCursor || nextCursor === cursor || nextBatch.length < 1000) break;
+              cursor = nextCursor;
+            } catch {
+              break;
+            }
+          }
+          rawItems = allItems;
+        }
+
+        let items = rawItems;
         if (scope === 'forget') {
           items = items.filter(it => it && (it.first_response === 'FORGET' || it.forget_count > 0));
         } else if (scope === 'yesterday' || scope === 'month') {
-          const nowUtc8 = new Date(Date.now() + 8 * 3600 * 1000);
-          const yestUtc8 = new Date(nowUtc8.getTime() - 86400 * 1000);
-          const yestStr = yestUtc8.toISOString().slice(0, 10);
-          const monthCutoff = nowUtc8.getTime() - 30 * 86400 * 1000;
           const dated = items.filter(it => {
-            const rawDate = it?.last_study_date || it?.study_date || it?.updated_at || it?.created_at;
+            const rawDate = getRecordDateVal(it);
             if (!rawDate) return false;
-            const dStr = String(rawDate).slice(0, 10);
+            const dStr = toBeijingDateStr(rawDate);
+            if (!dStr) return false;
             if (scope === 'yesterday') return dStr === yestStr;
-            return new Date(rawDate).getTime() >= monthCutoff;
+            const dMs = Date.parse(dStr + 'T00:00:00+08:00');
+            return Number.isFinite(dMs) && dMs >= monthCutoffMs;
           });
           if (dated.length || scope === 'yesterday') items = dated;
         }
@@ -1160,8 +1208,15 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
 
         const parsed = parseWords(spellings.join(', '));
         if (!parsed.length) {
-          const keys = Object.keys((data && typeof data.data === 'object' && data.data) ? data.data : (data || {}));
-          statusEl.textContent = `未读取到单词（返回结构: ${keys.join(', ') || '空'}，条目数: ${items.length}）。可切换「历史已学词」或确认墨墨 App 已开启自动同步。`;
+          if (scope === 'yesterday' && rawItems.length > 0) {
+            const sample = rawItems[0] || {};
+            const sampleKeys = Object.keys(sample).slice(0, 8).join(', ');
+            const sampleDate = toBeijingDateStr(getRecordDateVal(sample)) || String(getRecordDateVal(sample) || '无');
+            statusEl.textContent = `未匹配到昨日(${yestStr})单词：墨墨共返回 ${rawItems.length} 条记录（首条字段: ${sampleKeys}，日期示例: ${sampleDate}）。把这行发我可立即对齐！`;
+          } else {
+            const keys = Object.keys((data && typeof data.data === 'object' && data.data) ? data.data : (data || {}));
+            statusEl.textContent = `未读取到单词（返回结构: ${keys.join(', ') || '空'}，条目数: ${rawItems.length}）。可切换「近30天已学」或确认墨墨 App 已开启自动同步。`;
+          }
           return;
         }
         state.words = parsed;
